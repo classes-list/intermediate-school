@@ -1,0 +1,33 @@
+name: Mirror to Mary Star of the Sea
+
+# Every change on main is copied to Mary-Star-of-the-Sea-School/intermediate-school.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-to-school
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    # Only run in classes-list; the copy in the school repo stays idle.
+    if: github.repository == 'classes-list/intermediate-school'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Push main to the school repo
+        env:
+          TOKEN: ${{ secrets.SCHOOL_REPO_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "SCHOOL_REPO_TOKEN secret is missing"; exit 1; fi
+          if ! out=$(git push "https://x-access-token:${TOKEN}@github.com/Mary-Star-of-the-Sea-School/intermediate-school.git" HEAD:refs/heads/main 2>&1); then
+            echo "$out"
+            echo "::error title=Mirror push failed::$(echo "$out" | grep -v '^[[:space:]]*$' | tail -3 | tr '\n' ' ')"
+            exit 1
+          fi
+          echo "$out"
