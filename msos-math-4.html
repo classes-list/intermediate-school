@@ -113,6 +113,8 @@
     .lesson-content .t-table tr:nth-child(even) td{background:#f8fafc}
     .lesson-content h3{color:#1B3A8A;margin:22px 0 8px}
     .lesson-content .wsvis{display:block;margin:10px 0 12px;max-width:560px;width:100%;height:auto;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px}
+      .btn-bp { display: inline-block; padding: 10px 15px; background: #f97316; color: white; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; margin: 5px 5px 5px 0; font-size: 13px; font-weight: 600; }
+    .btn-bp:hover { background: #ea580c; }
   </style>
 </head>
 <body>
@@ -208,7 +210,7 @@ const UNITS = [
     "id": "t02-add-sub-multi-digit",
     "ixlUrl": "https://www.ixl.com/math/grade-4/add-two-numbers-up-to-seven-digits",
     "k5Url": "https://www.k5learning.com/free-math-worksheets/fourth-grade-4/addition",
-    "title": "Topic 2: Fluently Add &amp; Subtract Multi-Digit",
+    "title": "Topic 2: Fluently Add & Subtract Multi-Digit",
     "icon": "➕",
     "cc": "4.NBT.B.4",
     "desc": "Fluently add and subtract multi-digit whole numbers using the standard algorithm.",
@@ -270,7 +272,7 @@ const UNITS = [
     "id": "t07-factors-multiples",
     "ixlUrl": "https://www.ixl.com/math/grade-4/identify-factors",
     "k5Url": "https://www.k5learning.com/free-math-worksheets/fourth-grade-4/factoring",
-    "title": "Topic 7: Factors &amp; Multiples",
+    "title": "Topic 7: Factors & Multiples",
     "icon": "🧮",
     "cc": "4.OA.B.4",
     "desc": "Find factor pairs and multiples; identify prime and composite numbers.",
@@ -290,7 +292,7 @@ const UNITS = [
     "id": "t11-data-line-plots",
     "ixlUrl": "https://www.ixl.com/math/grade-4/interpret-line-plots",
     "k5Url": "https://www.k5learning.com/free-math-worksheets/fourth-grade-4/data-graphing",
-    "title": "Topic 11: Represent &amp; Interpret Data",
+    "title": "Topic 11: Represent & Interpret Data",
     "icon": "📊",
     "cc": "4.MD.B.4",
     "desc": "Represent and interpret data on line plots using fractional measurements.",
@@ -300,7 +302,7 @@ const UNITS = [
     "id": "t12-decimals",
     "ixlUrl": "https://www.ixl.com/math/grade-4/what-decimal-number-is-illustrated",
     "k5Url": "https://www.k5learning.com/free-math-worksheets/fourth-grade-4/decimals",
-    "title": "Topic 12: Understand &amp; Compare Decimals",
+    "title": "Topic 12: Understand & Compare Decimals",
     "icon": "🔟",
     "cc": "4.NF.C.5-7",
     "desc": "Understand decimal notation for fractions; compare decimals to hundredths.",
@@ -310,7 +312,7 @@ const UNITS = [
     "id": "t13-measurement",
     "ixlUrl": "https://www.ixl.com/math/grade-4/convert-units-of-length",
     "k5Url": "https://www.k5learning.com/free-math-worksheets/fourth-grade-4/measurement",
-    "title": "Topic 13: Measurement &amp; Equivalence (with Perimeter &amp; Area)",
+    "title": "Topic 13: Measurement & Equivalence (with Perimeter & Area)",
     "icon": "📏",
     "cc": "4.MD.A.1-3",
     "desc": "Convert measurement units; solve word problems involving measurement, perimeter, and area of rectangles.",
@@ -329,7 +331,7 @@ const UNITS = [
     "id": "t15-16-angles-shapes",
     "ixlUrl": "https://www.ixl.com/math/grade-4/classify-quadrilaterals",
     "k5Url": "https://www.k5learning.com/free-math-worksheets/fourth-grade-4/geometry",
-    "title": "Topics 15-16: Angles, Lines &amp; 2D Shapes",
+    "title": "Topics 15-16: Angles, Lines & 2D Shapes",
     "icon": "📐",
     "cc": "4.MD.C.5-7 · 4.G.A.1-3",
     "desc": "Understand angles and angle measurement; classify 2-D figures by properties; identify lines of symmetry.",
@@ -853,6 +855,7 @@ const ANSWERS_4 = {
 let completedUnits = {};
 let currentUnit = null;
 
+const BP_TOPICS = {'t01-place-value': [['place-value', 'Place Value'], ['rounding', 'Rounding']], 't02-add-sub-multi-digit': [['estimating', 'Estimating']], 't03-multiply-1digit': [['multiplication', 'Multiplication'], ['distributive-property', 'Distributive Property']], 't04-multiply-2digit': [['multi-digit-multiplication', 'Multi-Digit Multiplication']], 't05-divide-1digit': [['long-division', 'Long Division'], ['remainders', 'Remainders']], 't06-operations-word-problems': [['word-problems', 'Word Problems']], 't07-factors-multiples': [['factoring', 'Factoring'], ['prime-numbers', 'Prime Numbers']], 't08-10-fractions': [['fractions', 'Fractions'], ['comparing-fractions', 'Comparing Fractions'], ['adding-and-subtracting-fractions', 'Adding and Subtracting Fractions']], 't11-data-line-plots': [['line-plots', 'Line Plots']], 't12-decimals': [['decimals', 'Decimals'], ['comparing-decimals', 'Comparing Decimals']], 't13-measurement': [['customary-units', 'Customary Units'], ['metric-units', 'Metric Units'], ['intro-to-area', 'Intro to Area']], 't14-patterns': [['patterns', 'Patterns']], 't15-16-angles-shapes': [['angles', 'Angles'], ['parallel-and-perpendicular-lines', 'Parallel and Perpendicular Lines'], ['types-of-triangles', 'Types of Triangles']]};
 function resourceCardHTML(unit) {
   let btns = '';
 
@@ -873,7 +876,8 @@ function resourceCardHTML(unit) {
   const ytBtn = `<a class="btn-yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(unit.ytSearch)}" target="_blank">▶️ YouTube</a>`;
   const k5Btn = unit.k5Url ? `<a class="btn-k5" href="${unit.k5Url}" target="_blank" rel="noopener">📝 K5 Worksheets</a>` : '';
   const visBtn = WORKSHEET_URLS[unit.id] ? `<a class="btn-phet" href="msp-${unit.id}-g4-visual.html" style="background:#7c3aed;color:#fff">🔬 Visual Explorer</a>` : '';
-  return `<div class="resource-card"><h3>📚 Resources</h3><div class="resource-btns">${visBtn}${btns}${k5Btn}${ytBtn}</div></div>`;
+  const bpBtns = (BP_TOPICS[unit.id] || []).map(([t, n]) => `<a class="btn-bp" href="https://www.brainpop.com/topic/${t}/" target="_blank" rel="noopener">🎬 BrainPOP: ${n}</a>`).join('');
+  return `<div class="resource-card"><h3>📚 Resources</h3><div class="resource-btns">${visBtn}${btns}${k5Btn}${bpBtns}${ytBtn}</div></div>`;
 }
 
 function renderHome() {
