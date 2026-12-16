@@ -937,12 +937,39 @@ function showHome() {
   setTopbar();
 }
 
+function lessonTopBar() {
+  const S = 'padding:6px 12px; font-size:.85rem; text-decoration:none; display:inline-block; margin:0;';
+  const lc = document.getElementById('lesson-content');
+  const h2 = lc.querySelector('h2');
+  const card = lc.querySelector('.resource-card');
+  const nav = document.querySelector('#lesson-screen .nav-buttons');
+  const bar = document.createElement('div');
+  bar.style.cssText = 'display:flex; gap:6px; flex-wrap:wrap; align-items:center;';
+  if (card) card.querySelectorAll('.resource-btns > *').forEach(b => { const c = b.cloneNode(true); c.style.cssText += S; bar.appendChild(c); });
+  if (nav) nav.querySelectorAll('button:not(.back-btn)').forEach(b => { const c = b.cloneNode(true); c.textContent = c.textContent.replace(/\s*→\s*$/, ''); c.style.cssText += S; bar.appendChild(c); });
+  if (h2) {
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:0 0 14px 0;';
+    h2.parentNode.insertBefore(wrap, h2); wrap.appendChild(h2); wrap.appendChild(bar); h2.style.margin = '0';
+  } else lc.insertBefore(bar, lc.firstChild);
+  if (card) card.style.display = 'none';
+  if (nav) {
+    nav.style.display = 'none';
+    if (!document.getElementById('lesson-back-row')) {
+      const r = document.createElement('div'); r.id = 'lesson-back-row'; r.style.cssText = 'margin:16px 0 20px 0;';
+      r.innerHTML = '<button class="btn back-btn" onclick="showHome()">← Back to Units</button>';
+      nav.parentNode.insertBefore(r, nav.nextSibling);
+    }
+  }
+}
+
 function showLesson(unitId) {
   currentUnit = unitId;
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById('lesson-screen').classList.add('active');
   const unit = UNITS.find(u => u.id === unitId);
   document.getElementById('lesson-content').innerHTML = LESSONS[unitId] + resourceCardHTML(unit);
+  lessonTopBar();
   renderSidebar();
   setTopbar();
 }
