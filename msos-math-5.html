@@ -109,6 +109,8 @@
     .lesson-content .t-table tr:nth-child(even) td{background:#f8fafc}
     .lesson-content h3{color:#1B3A8A;margin:22px 0 8px}
     .lesson-content .wsvis{display:block;margin:10px 0 12px;max-width:560px;width:100%;height:auto;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px}
+      .btn-k5 { display: inline-block; padding: 10px 15px; background: #16a34a; color: white; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; margin: 5px 5px 5px 0; font-size: 13px; }
+    .btn-k5:hover { background: #15803d; }
   </style>
 </head>
 <body>
@@ -695,11 +697,13 @@ const ANSWERS_5 = {
 };
 let currentUnit = null;
 
+const K5_URLS = {'place-value': 'https://www.k5learning.com/free-math-worksheets/fifth-grade-5/place-value-rounding', 'add-sub-decimals': 'https://www.k5learning.com/free-math-worksheets/fifth-grade-5/decimals-addition-subtraction', 'mult-whole': 'https://www.k5learning.com/free-math-worksheets/fifth-grade-5/multiplication-division', 'mult-decimals': 'https://www.k5learning.com/free-math-worksheets/fifth-grade-5/decimals-multiplication', 'div-whole': 'https://www.k5learning.com/free-math-worksheets/fifth-grade-5/multiplication-division', 'div-decimals': 'https://www.k5learning.com/free-math-worksheets/fifth-grade-5/decimals-division', 'add-sub-fractions': 'https://www.k5learning.com/free-math-worksheets/fifth-grade-5/fractions-addition-subtraction', 'mult-fractions': 'https://www.k5learning.com/free-math-worksheets/fifth-grade-5/fractions-multiplication-division', 'div-fractions': 'https://www.k5learning.com/free-math-worksheets/fifth-grade-5/fractions-multiplication-division', 'data': 'https://www.k5learning.com/free-math-worksheets/fifth-grade-5/data-graphing', 'volume': 'https://www.k5learning.com/free-math-worksheets/fifth-grade-5/geometry/rectangular-prism-volume-surface-area', 'measurement': 'https://www.k5learning.com/free-math-worksheets/fifth-grade-5/measurement', 'expressions': 'https://www.k5learning.com/free-math-worksheets/fifth-grade-5/order-operations-pemdas', 'coordinate-plane': 'https://www.k5learning.com/free-math-worksheets/fifth-grade-5/geometry/plotting-points-coordinate-grid-4q', 'patterns': 'https://www.k5learning.com/free-math-worksheets/fifth-grade-5/geometry/function-tables-coordinate-plane', 'geometry-2d': 'https://www.k5learning.com/free-math-worksheets/fifth-grade-5/geometry'};
 function resourceCardHTML(unit) {
   const phetBtn = unit.phetUrl ? `<a class="btn-phet" href="${unit.phetUrl}" target="_blank">🧪 PhET Simulation</a>` : '';
   const ytBtn = `<a class="btn-yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(unit.ytSearch)}" target="_blank">▶️ YouTube</a>`;
   const visBtn = WORKSHEET_URLS[unit.id] ? `<a class="btn-phet" href="msp-${unit.id}-g5-visual.html" style="background:#7c3aed;color:#fff">🔬 Visual Explorer</a>` : '';
-  return `<div class="resource-card"><h3>📚 Resources</h3><div class="resource-btns">${visBtn}${phetBtn}${ytBtn}</div></div>`;
+  const k5Btn = K5_URLS[unit.id] ? `<a class="btn-k5" href="${K5_URLS[unit.id]}" target="_blank" rel="noopener">📝 K5 Worksheets</a>` : '';
+  return `<div class="resource-card"><h3>📚 Resources</h3><div class="resource-btns">${visBtn}${phetBtn}${k5Btn}${ytBtn}</div></div>`;
 }
 
 function renderHome() {
