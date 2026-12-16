@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divide Whole Numbers — Grade 5 Unit Test</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#1a2a4a;--gold:#FFD100;--gold-deep:#b8860b;--ink:#1f2937;--dim:#64748b;--accent:#2563eb;--accent-deep:#1e40af;--accent-soft:#dbeafe}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#dbeafe 0%,#fef3c7 50%,#f5e6ff 100%);color:var(--ink);min-height:100vh;padding:24px 16px;line-height:1.6}
+.container{max-width:900px;margin:0 auto}
+header{text-align:center;margin-bottom:20px}
+.eyebrow{display:inline-block;background:var(--accent);color:#fff;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+h1{font-size:2rem;font-weight:900;line-height:1.1;color:var(--navy);margin-bottom:6px}
+.tagline{color:var(--dim);font-size:.98rem;font-style:italic}
+.back-to-unit{display:inline-block;background:var(--gold);color:var(--navy);border:1.5px solid var(--gold-deep);padding:9px 18px;border-radius:8px;font-weight:800;font-size:.92rem;text-decoration:none;margin-bottom:16px;box-shadow:0 2px 6px rgba(184,134,11,0.25);cursor:pointer}
+.back-to-unit:hover{background:var(--gold-deep);color:#fff;transform:translateX(-2px)}
+main{background:#fff;border-radius:14px;padding:22px 26px;box-shadow:0 4px 14px rgba(0,0,0,0.07);border-top:5px solid var(--accent)}
+main h2{color:var(--accent-deep);font-size:1.3rem;font-weight:800;margin-bottom:10px}
+.instructions{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:8px;padding:10px 14px;margin:8px 0 20px;font-size:.95rem}
+ol.qlist{list-style:none;counter-reset:q;padding:0}
+ol.qlist>li{counter-increment:q;position:relative;padding:12px 0 12px 42px;border-bottom:1px dashed #d1d5db}
+ol.qlist>li:last-child{border-bottom:none}
+ol.qlist>li::before{content:counter(q);position:absolute;left:0;top:12px;width:30px;height:30px;background:var(--accent);color:#fff;border-radius:50%;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.answer-line{display:inline-block;min-width:150px;border-bottom:1.5px solid #64748b;margin-left:6px}
+.reveal-btn{display:inline-block;background:var(--gold);color:var(--navy);border:1px solid var(--gold-deep);padding:10px 18px;border-radius:6px;font-weight:800;font-size:.95rem;cursor:pointer;margin:16px 0 6px}
+.reveal-btn:hover{background:var(--gold-deep);color:#fff}
+.ak{display:none;background:#ecfccb;border-left:5px solid #65a30d;padding:12px 16px;border-radius:6px;margin:10px 0;font-size:.92rem}
+.ak.open{display:block}
+.ak h4{color:#3f6212;margin-bottom:8px;font-size:1rem}
+footer{text-align:center;margin-top:24px;color:var(--dim);font-size:.82rem;padding-top:16px;border-top:1px dashed #cbd5e1}
+@media print{body{background:#fff;padding:0} main{box-shadow:none;border:1px solid #cbd5e1} .reveal-btn{display:none} .ak{display:block} .back-to-unit{display:none}}
+
+/* --- Digital fillable additions --- */
+input.ans { display:inline-block; min-width:120px; max-width:280px; padding:5px 10px; margin-left:6px; border:1.5px solid #94a3b8; border-radius:6px; font-family:inherit; font-size:.98rem; font-weight:700; background:#fff; color:#1f2937; transition:all .15s ease; }
+input.ans:focus { outline:none; border-color:#2563eb; box-shadow:0 0 0 3px rgba(37,99,235,.15); }
+input.ans.correct { background:#dcfce7; border-color:#16a34a; color:#14532d; }
+input.ans.wrong { background:#fee2e2; border-color:#dc2626; color:#7f1d1d; }
+input.ans.nocheck { background:#f8fafc; border-color:#cbd5e1; color:#334155; }
+.check-btn { display:inline-block; background:#2563eb; color:#fff; border:1px solid #1e40af; padding:10px 18px; border-radius:6px; font-weight:800; font-size:.95rem; cursor:pointer; margin:16px 8px 6px 0; }
+.check-btn:hover { background:#1e40af; }
+.reset-btn { display:inline-block; background:#f1f5f9; color:#1a2a4a; border:1px solid #cbd5e1; padding:10px 14px; border-radius:6px; font-weight:700; font-size:.9rem; cursor:pointer; margin:16px 4px 6px 0; }
+.reset-btn:hover { background:#e2e8f0; }
+.score { display:inline-block; padding:8px 16px; margin-left:6px; font-weight:800; font-size:1rem; border-radius:6px; background:#f1f5f9; color:#1a2a4a; min-width:140px; text-align:center; vertical-align:middle; }
+.score.good { background:#dcfce7; color:#14532d; }
+.score.mid { background:#fef9c3; color:#713f12; }
+.score.low { background:#fee2e2; color:#7f1d1d; }
+@media print {
+  body { background:#fff !important; padding:0 !important; }
+  main { box-shadow:none !important; border:none !important; }
+  .container { max-width:100% !important; }
+  .check-btn, .reset-btn, .score, .submit-btn, .name-bar, .print-btn, .reveal-btn,
+  #mode-practice, #mode-graded, #mode-badge, .digitally-fillable-note,
+  .back-to-unit, #submit-block, #locked-msg, #prior-attempt-banner,
+  .correction-label, .instructions, footer, .ak, .submit-note, .mode-toolbar, .save-toolbar { display:none !important; }
+  input.ans { border:none !important; border-bottom:1.5px solid #000 !important; background:transparent !important; border-radius:0 !important; color:#000 !important; min-width:100px !important; }
+  h1 { font-size:1.4rem !important; }
+  .tagline { display:none; }
+  header { text-align:left !important; margin-bottom:14px !important; }
+  ol.qlist > li { page-break-inside:avoid; }
+}
+
+.name-bar { background:#f0f9ff; border:1.5px solid #93c5fd; border-radius:8px; padding:10px 14px; margin:10px 0 16px; display:none; gap:12px; flex-wrap:wrap; align-items:center; font-size:.95rem; }
+.name-bar label { font-weight:800; color:#1e40af; }
+.name-bar input { flex:1; min-width:180px; padding:6px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:inherit; font-size:.95rem; }
+.submit-btn { display:inline-block; background:#059669; color:#fff; border:1px solid #047857; padding:10px 18px; border-radius:6px; font-weight:800; font-size:.95rem; cursor:pointer; margin:16px 8px 6px 0; text-decoration:none; }
+.submit-btn:hover { background:#047857; color:#fff; }
+.submit-note { display:block; font-size:.85rem; color:#64748b; margin:6px 0 0; }
+
+/* Better rendering for Greek math symbols (π, Σ, etc.) — otherwise Segoe UI renders π like a wavy n */
+@font-face {
+  font-family: 'GreekMath';
+  src: local('Cambria Math'), local('STIX Two Math'), local('Latin Modern Math'), local('Palatino Linotype'), local('Palatino'), local('Georgia'), local('Times New Roman'), local('serif');
+  unicode-range: U+03B1-03C9, U+03D1-03D6, U+03F1, U+03F5;
+}
+body, input, button, textarea, select { font-family: 'GreekMath', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important; }
+
+</style><style>
+.qvis,.wsvis{display:block;margin:6px 0 10px;max-width:440px;width:100%;height:auto;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px}
+.qlist .wsvis{max-width:460px !important}
+.ak ol{margin:4px 0 0 20px;line-height:1.6}.ak ol li{margin-bottom:6px}
+.mode-toolbar button{padding:6px 14px;border-radius:6px;font-weight:800;font-size:.85rem;cursor:pointer;border:1.5px solid #cbd5e1;background:#f1f5f9;color:#64748b}
+.mode-toolbar button.on-p{border-color:#16a34a;background:#dcfce7;color:#14532d}
+.mode-toolbar button.on-g{border-color:#dc2626;background:#fee2e2;color:#7f1d1d}
+#mode-badge{display:inline-block;margin-left:6px;padding:4px 12px;border-radius:999px;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.name-bar.show{display:flex}
+.fix{display:inline-block;margin-left:8px;padding:3px 8px;background:#fef3c7;border:1px solid #b8860b;border-radius:6px;font-size:.85rem;font-weight:800;color:#78350f}
+.note{margin:10px 0;padding:10px 14px;border-radius:6px;font-size:.93rem;font-weight:700}
+.note.lock{background:#fef3c7;border-left:5px solid #b8860b;color:#78350f}
+.note.prior{background:#fee2e2;border-left:5px solid #dc2626;color:#7f1d1d}
+</style>
+</head><body>
+
+<div class="container">
+<header>
+  <div class="eyebrow">Grade 5 · Unit 5 · Unit Test</div>
+  <h1>➗ Divide Whole Numbers Unit Test</h1>
+  <p class="tagline">Partial quotients, remainders and word problems.</p>
+  <div class="mode-toolbar" style="margin-top:10px; display:flex; gap:8px; justify-content:center; align-items:center; flex-wrap:wrap;">
+    <span style="font-size:.85rem; color:#64748b; font-weight:700;">Mode:</span>
+    <button id="mode-practice" type="button" onclick="setMode('practice')">📖 Practice</button>
+    <button id="mode-graded" type="button" onclick="setMode('graded')">📝 Graded</button>
+    <span id="mode-badge"></span>
+    <button type="button" onclick="window.print()" class="print-btn" style="margin-left:12px; border-color:#0369a1; background:#e0f2fe; color:#0c4a6e;">🖨 Print</button>
+  </div>
+</header>
+<a href="msos-math-5.html#unit=div-whole" class="back-to-unit">← Back to Unit</a>
+<main>
+<h2>Unit Test — <span id="qcount">20</span> Problems</h2>
+<div class="instructions" id="instructions">Practice unit test: answer all <span class="qcount2">20</span> problems, then click <strong>Check Answers</strong>. Green is right, red needs another look. Use <strong>Show / Hide Answer Key</strong> to see how each one is solved. Your answers are saved in this browser.</div>
+<div class="name-bar">
+  <label for="student-name">Your name:</label><input type="text" id="student-name" placeholder="First Last">
+  <label for="student-class" style="margin-left:6px;">Class:</label><input type="text" id="student-class" placeholder="e.g. 5A" style="max-width:120px;">
+</div>
+<ol class="qlist" id="qlist"></ol>
+<div style="margin:14px 0 4px;"><button class="check-btn" id="check-btn" onclick="checkAll()">✓ Check Answers</button><button class="reset-btn" id="reset-btn" onclick="resetAll()">↺ Clear</button><span class="score" id="score">—</span></div>
+<button id="reveal-ak" class="reveal-btn" onclick="toggle('ak')">Show / Hide Answer Key</button>
+<div id="ak" class="ak"><h4>Answer Key</h4><ol id="ak-list"></ol></div>
+</main>
+<footer>Mary, Star of the Sea School · Math 5 · Divide Whole Numbers · Dr. Park</footer>
+</div>
+<script>
+var PRACTICE = [{"q": "4,355 ÷ 5 = <input class=\"ans\" data-a=\"871\" size=\"5\">", "key": "<strong>871.</strong> Check: 871 × 5 = 4,355."}, {"q": "4,329 ÷ 9 = <input class=\"ans\" data-a=\"481\" size=\"5\">", "key": "<strong>481.</strong> Check: 481 × 9 = 4,329."}, {"q": "2,930 ÷ 5 = <input class=\"ans\" data-a=\"586\" size=\"5\">", "key": "<strong>586.</strong> Check: 586 × 5 = 2,930."}, {"q": "1,890 ÷ 35 = <input class=\"ans\" data-a=\"54\" size=\"5\"><svg class=\"wsvis\" viewBox=\"0 0 560 84\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:560px\" role=\"img\" aria-label=\"Partial quotients: 50 + 4 = 54\"><text x=\"280.0\" y=\"18\" font-size=\"13\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">Partial quotients: 50 + 4 = 54</text><text x=\"10\" y=\"54\" font-size=\"13\" font-weight=\"800\" fill=\"#1a2a4a\">1,890</text><rect x=\"110\" y=\"30\" width=\"280\" height=\"36\" fill=\"#2563eb\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"250.0\" y=\"54\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">35 × 50 = 1,750</text><rect x=\"390\" y=\"30\" width=\"200\" height=\"36\" fill=\"#2563eb\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"490.0\" y=\"54\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">35 × 4 = 140</text></svg>", "key": "<strong>54.</strong> Use partial quotients: 35 × 50 = 1,750, leaving 140; 35 × 4 = 140. 50 + 4 = 54."}, {"q": "2,448 ÷ 34 = <input class=\"ans\" data-a=\"72\" size=\"5\">", "key": "<strong>72.</strong> Use partial quotients: 34 × 70 = 2,380, leaving 68; 34 × 2 = 68. 70 + 2 = 72."}, {"q": "2,835 ÷ 35 = <input class=\"ans\" data-a=\"81\" size=\"5\">", "key": "<strong>81.</strong> Use partial quotients: 35 × 80 = 2,800, leaving 35; 35 × 1 = 35. 80 + 1 = 81."}, {"q": "1,755 ÷ 39 = <input class=\"ans\" data-a=\"45\" size=\"5\">", "key": "<strong>45.</strong> Use partial quotients: 39 × 40 = 1,560, leaving 195; 39 × 5 = 195. 40 + 5 = 45."}, {"q": "530 ÷ 3 = <input class=\"ans\" data-a=\"176 R2|176r2\" size=\"8\"> (write the remainder like 12 R3)", "key": "<strong>176 R2.</strong> 3 × 176 = 528; 530 − 528 = 2, which is less than 3."}, {"q": "766 ÷ 5 = <input class=\"ans\" data-a=\"153 R1|153r1\" size=\"8\"> (write the remainder like 12 R3)", "key": "<strong>153 R1.</strong> 5 × 153 = 765; 766 − 765 = 1, which is less than 5."}, {"q": "892 ÷ 5 = <input class=\"ans\" data-a=\"178 R2|178r2\" size=\"8\"> (write the remainder like 12 R3)", "key": "<strong>178 R2.</strong> 5 × 178 = 890; 892 − 890 = 2, which is less than 5."}, {"q": "415 ÷ 9 = <input class=\"ans\" data-a=\"46 R1|46r1\" size=\"7\"> (write the remainder like 12 R3)", "key": "<strong>46 R1.</strong> 9 × 46 = 414; 415 − 414 = 1, which is less than 9."}, {"q": "529 books are packed so each box holds 32. How many boxes are needed for all of them? <input class=\"ans\" data-a=\"17\" size=\"5\">", "key": "<strong>17 boxes.</strong> 529 ÷ 32 = 16 R17. The 17 left over still need a box, so round up."}, {"q": "848 eggs are packed so each carton holds 32. How many cartons are needed for all of them? <input class=\"ans\" data-a=\"27\" size=\"5\">", "key": "<strong>27 cartons.</strong> 848 ÷ 32 = 26 R16. The 16 left over still need a carton, so round up."}, {"q": "A school collects 1,116 cans in 31 days, the same number each day. How many cans per day? <input class=\"ans\" data-a=\"36\" size=\"5\">", "key": "<strong>36 cans.</strong> Equal sharing means divide: 1,116 ÷ 31 = 36."}, {"q": "A school collects 1,938 cans in 34 days, the same number each day. How many cans per day? <input class=\"ans\" data-a=\"57\" size=\"5\">", "key": "<strong>57 cans.</strong> Equal sharing means divide: 1,938 ÷ 34 = 57."}, {"q": "Estimate 168 ÷ 4 using the compatible number 160: <input class=\"ans\" data-a=\"40\" size=\"5\">", "key": "<strong>40.</strong> 160 is close to 168 and divides evenly: 160 ÷ 4 = 40."}, {"q": "Estimate 577 ÷ 7 using the compatible number 560: <input class=\"ans\" data-a=\"80\" size=\"5\">", "key": "<strong>80.</strong> 560 is close to 577 and divides evenly: 560 ÷ 7 = 80."}, {"q": "357 ÷ 3 = <input class=\"ans\" data-a=\"119\" size=\"5\">", "key": "<strong>119.</strong> Check: 119 × 3 = 357."}, {"q": "1,760 ÷ 22 = <input class=\"ans\" data-a=\"80\" size=\"5\">", "key": "<strong>80.</strong> Use partial quotients: 22 × 80 = 1,760, leaving 0; 22 × 0 = 0. 80 + 0 = 80."}, {"q": "899 books are packed so each box holds 45. How many boxes are needed for all of them? <input class=\"ans\" data-a=\"20\" size=\"5\">", "key": "<strong>20 boxes.</strong> 899 ÷ 45 = 19 R44. The 44 left over still need a box, so round up."}];
+var POOL = [[{"q": "2,842 ÷ 7 = <input class=\"ans\" data-a=\"406\" size=\"5\">", "key": "<strong>406.</strong> Check: 406 × 7 = 2,842."}, {"q": "1,605 ÷ 3 = <input class=\"ans\" data-a=\"535\" size=\"5\">", "key": "<strong>535.</strong> Check: 535 × 3 = 1,605."}, {"q": "990 ÷ 3 = <input class=\"ans\" data-a=\"330\" size=\"5\">", "key": "<strong>330.</strong> Check: 330 × 3 = 990."}], [{"q": "1,224 ÷ 8 = <input class=\"ans\" data-a=\"153\" size=\"5\">", "key": "<strong>153.</strong> Check: 153 × 8 = 1,224."}, {"q": "7,960 ÷ 8 = <input class=\"ans\" data-a=\"995\" size=\"5\">", "key": "<strong>995.</strong> Check: 995 × 8 = 7,960."}, {"q": "1,839 ÷ 3 = <input class=\"ans\" data-a=\"613\" size=\"5\">", "key": "<strong>613.</strong> Check: 613 × 3 = 1,839."}], [{"q": "1,656 ÷ 9 = <input class=\"ans\" data-a=\"184\" size=\"5\">", "key": "<strong>184.</strong> Check: 184 × 9 = 1,656."}, {"q": "970 ÷ 5 = <input class=\"ans\" data-a=\"194\" size=\"5\">", "key": "<strong>194.</strong> Check: 194 × 5 = 970."}, {"q": "1,356 ÷ 4 = <input class=\"ans\" data-a=\"339\" size=\"5\">", "key": "<strong>339.</strong> Check: 339 × 4 = 1,356."}], [{"q": "1,550 ÷ 31 = <input class=\"ans\" data-a=\"50\" size=\"5\"><svg class=\"wsvis\" viewBox=\"0 0 560 84\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:560px\" role=\"img\" aria-label=\"Partial quotients: 50 + 0 = 50\"><text x=\"280.0\" y=\"18\" font-size=\"13\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">Partial quotients: 50 + 0 = 50</text><text x=\"10\" y=\"54\" font-size=\"13\" font-weight=\"800\" fill=\"#1a2a4a\">1,550</text><rect x=\"110\" y=\"30\" width=\"280\" height=\"36\" fill=\"#2563eb\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"250.0\" y=\"54\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">31 × 50 = 1,550</text><rect x=\"390\" y=\"30\" width=\"200\" height=\"36\" fill=\"#2563eb\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"490.0\" y=\"54\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">31 × 0 = 0</text></svg>", "key": "<strong>50.</strong> Use partial quotients: 31 × 50 = 1,550, leaving 0; 31 × 0 = 0. 50 + 0 = 50."}, {"q": "1,500 ÷ 20 = <input class=\"ans\" data-a=\"75\" size=\"5\"><svg class=\"wsvis\" viewBox=\"0 0 560 84\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:560px\" role=\"img\" aria-label=\"Partial quotients: 70 + 5 = 75\"><text x=\"280.0\" y=\"18\" font-size=\"13\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">Partial quotients: 70 + 5 = 75</text><text x=\"10\" y=\"54\" font-size=\"13\" font-weight=\"800\" fill=\"#1a2a4a\">1,500</text><rect x=\"110\" y=\"30\" width=\"280\" height=\"36\" fill=\"#2563eb\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"250.0\" y=\"54\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">20 × 70 = 1,400</text><rect x=\"390\" y=\"30\" width=\"200\" height=\"36\" fill=\"#2563eb\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"490.0\" y=\"54\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">20 × 5 = 100</text></svg>", "key": "<strong>75.</strong> Use partial quotients: 20 × 70 = 1,400, leaving 100; 20 × 5 = 100. 70 + 5 = 75."}, {"q": "924 ÷ 14 = <input class=\"ans\" data-a=\"66\" size=\"5\"><svg class=\"wsvis\" viewBox=\"0 0 560 84\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:560px\" role=\"img\" aria-label=\"Partial quotients: 60 + 6 = 66\"><text x=\"280.0\" y=\"18\" font-size=\"13\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">Partial quotients: 60 + 6 = 66</text><text x=\"10\" y=\"54\" font-size=\"13\" font-weight=\"800\" fill=\"#1a2a4a\">924</text><rect x=\"110\" y=\"30\" width=\"280\" height=\"36\" fill=\"#2563eb\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"250.0\" y=\"54\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">14 × 60 = 840</text><rect x=\"390\" y=\"30\" width=\"200\" height=\"36\" fill=\"#2563eb\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"490.0\" y=\"54\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">14 × 6 = 84</text></svg>", "key": "<strong>66.</strong> Use partial quotients: 14 × 60 = 840, leaving 84; 14 × 6 = 84. 60 + 6 = 66."}], [{"q": "3,096 ÷ 36 = <input class=\"ans\" data-a=\"86\" size=\"5\">", "key": "<strong>86.</strong> Use partial quotients: 36 × 80 = 2,880, leaving 216; 36 × 6 = 216. 80 + 6 = 86."}, {"q": "644 ÷ 28 = <input class=\"ans\" data-a=\"23\" size=\"5\">", "key": "<strong>23.</strong> Use partial quotients: 28 × 20 = 560, leaving 84; 28 × 3 = 84. 20 + 3 = 23."}, {"q": "1,716 ÷ 22 = <input class=\"ans\" data-a=\"78\" size=\"5\">", "key": "<strong>78.</strong> Use partial quotients: 22 × 70 = 1,540, leaving 176; 22 × 8 = 176. 70 + 8 = 78."}], [{"q": "1,032 ÷ 43 = <input class=\"ans\" data-a=\"24\" size=\"5\">", "key": "<strong>24.</strong> Use partial quotients: 43 × 20 = 860, leaving 172; 43 × 4 = 172. 20 + 4 = 24."}, {"q": "2,924 ÷ 34 = <input class=\"ans\" data-a=\"86\" size=\"5\">", "key": "<strong>86.</strong> Use partial quotients: 34 × 80 = 2,720, leaving 204; 34 × 6 = 204. 80 + 6 = 86."}, {"q": "1,216 ÷ 19 = <input class=\"ans\" data-a=\"64\" size=\"5\">", "key": "<strong>64.</strong> Use partial quotients: 19 × 60 = 1,140, leaving 76; 19 × 4 = 76. 60 + 4 = 64."}], [{"q": "528 ÷ 22 = <input class=\"ans\" data-a=\"24\" size=\"5\">", "key": "<strong>24.</strong> Use partial quotients: 22 × 20 = 440, leaving 88; 22 × 4 = 88. 20 + 4 = 24."}, {"q": "1,485 ÷ 45 = <input class=\"ans\" data-a=\"33\" size=\"5\">", "key": "<strong>33.</strong> Use partial quotients: 45 × 30 = 1,350, leaving 135; 45 × 3 = 135. 30 + 3 = 33."}, {"q": "3,400 ÷ 40 = <input class=\"ans\" data-a=\"85\" size=\"5\">", "key": "<strong>85.</strong> Use partial quotients: 40 × 80 = 3,200, leaving 200; 40 × 5 = 200. 80 + 5 = 85."}], [{"q": "330 ÷ 7 = <input class=\"ans\" data-a=\"47 R1|47r1\" size=\"7\"> (write the remainder like 12 R3)", "key": "<strong>47 R1.</strong> 7 × 47 = 329; 330 − 329 = 1, which is less than 7."}, {"q": "543 ÷ 4 = <input class=\"ans\" data-a=\"135 R3|135r3\" size=\"8\"> (write the remainder like 12 R3)", "key": "<strong>135 R3.</strong> 4 × 135 = 540; 543 − 540 = 3, which is less than 4."}, {"q": "944 ÷ 5 = <input class=\"ans\" data-a=\"188 R4|188r4\" size=\"8\"> (write the remainder like 12 R3)", "key": "<strong>188 R4.</strong> 5 × 188 = 940; 944 − 940 = 4, which is less than 5."}], [{"q": "185 ÷ 3 = <input class=\"ans\" data-a=\"61 R2|61r2\" size=\"7\"> (write the remainder like 12 R3)", "key": "<strong>61 R2.</strong> 3 × 61 = 183; 185 − 183 = 2, which is less than 3."}, {"q": "493 ÷ 5 = <input class=\"ans\" data-a=\"98 R3|98r3\" size=\"7\"> (write the remainder like 12 R3)", "key": "<strong>98 R3.</strong> 5 × 98 = 490; 493 − 490 = 3, which is less than 5."}, {"q": "418 ÷ 5 = <input class=\"ans\" data-a=\"83 R3|83r3\" size=\"7\"> (write the remainder like 12 R3)", "key": "<strong>83 R3.</strong> 5 × 83 = 415; 418 − 415 = 3, which is less than 5."}], [{"q": "428 ÷ 3 = <input class=\"ans\" data-a=\"142 R2|142r2\" size=\"8\"> (write the remainder like 12 R3)", "key": "<strong>142 R2.</strong> 3 × 142 = 426; 428 − 426 = 2, which is less than 3."}, {"q": "177 ÷ 7 = <input class=\"ans\" data-a=\"25 R2|25r2\" size=\"7\"> (write the remainder like 12 R3)", "key": "<strong>25 R2.</strong> 7 × 25 = 175; 177 − 175 = 2, which is less than 7."}, {"q": "527 ÷ 4 = <input class=\"ans\" data-a=\"131 R3|131r3\" size=\"8\"> (write the remainder like 12 R3)", "key": "<strong>131 R3.</strong> 4 × 131 = 524; 527 − 524 = 3, which is less than 4."}], [{"q": "380 ÷ 3 = <input class=\"ans\" data-a=\"126 R2|126r2\" size=\"8\"> (write the remainder like 12 R3)", "key": "<strong>126 R2.</strong> 3 × 126 = 378; 380 − 378 = 2, which is less than 3."}, {"q": "378 ÷ 4 = <input class=\"ans\" data-a=\"94 R2|94r2\" size=\"7\"> (write the remainder like 12 R3)", "key": "<strong>94 R2.</strong> 4 × 94 = 376; 378 − 376 = 2, which is less than 4."}, {"q": "590 ÷ 4 = <input class=\"ans\" data-a=\"147 R2|147r2\" size=\"8\"> (write the remainder like 12 R3)", "key": "<strong>147 R2.</strong> 4 × 147 = 588; 590 − 588 = 2, which is less than 4."}], [{"q": "1,011 books are packed so each box holds 45. How many boxes are needed for all of them? <input class=\"ans\" data-a=\"23\" size=\"5\">", "key": "<strong>23 boxes.</strong> 1,011 ÷ 45 = 22 R21. The 21 left over still need a box, so round up."}, {"q": "557 eggs are packed so each carton holds 32. How many cartons are needed for all of them? <input class=\"ans\" data-a=\"18\" size=\"5\">", "key": "<strong>18 cartons.</strong> 557 ÷ 32 = 17 R13. The 13 left over still need a carton, so round up."}, {"q": "203 eggs are packed so each carton holds 12. How many cartons are needed for all of them? <input class=\"ans\" data-a=\"17\" size=\"5\">", "key": "<strong>17 cartons.</strong> 203 ÷ 12 = 16 R11. The 11 left over still need a carton, so round up."}], [{"q": "441 students are packed so each van holds 15. How many vans are needed for all of them? <input class=\"ans\" data-a=\"30\" size=\"5\">", "key": "<strong>30 vans.</strong> 441 ÷ 15 = 29 R6. The 6 left over still need a van, so round up."}, {"q": "401 eggs are packed so each carton holds 15. How many cartons are needed for all of them? <input class=\"ans\" data-a=\"27\" size=\"5\">", "key": "<strong>27 cartons.</strong> 401 ÷ 15 = 26 R11. The 11 left over still need a carton, so round up."}, {"q": "458 eggs are packed so each carton holds 15. How many cartons are needed for all of them? <input class=\"ans\" data-a=\"31\" size=\"5\">", "key": "<strong>31 cartons.</strong> 458 ÷ 15 = 30 R8. The 8 left over still need a carton, so round up."}], [{"q": "A school collects 1,056 cans in 24 days, the same number each day. How many cans per day? <input class=\"ans\" data-a=\"44\" size=\"5\">", "key": "<strong>44 cans.</strong> Equal sharing means divide: 1,056 ÷ 24 = 44."}, {"q": "A school collects 1,152 cans in 32 days, the same number each day. How many cans per day? <input class=\"ans\" data-a=\"36\" size=\"5\">", "key": "<strong>36 cans.</strong> Equal sharing means divide: 1,152 ÷ 32 = 36."}, {"q": "A school collects 342 cans in 18 days, the same number each day. How many cans per day? <input class=\"ans\" data-a=\"19\" size=\"5\">", "key": "<strong>19 cans.</strong> Equal sharing means divide: 342 ÷ 18 = 19."}], [{"q": "A school collects 784 cans in 14 days, the same number each day. How many cans per day? <input class=\"ans\" data-a=\"56\" size=\"5\">", "key": "<strong>56 cans.</strong> Equal sharing means divide: 784 ÷ 14 = 56."}, {"q": "A school collects 1,023 cans in 33 days, the same number each day. How many cans per day? <input class=\"ans\" data-a=\"31\" size=\"5\">", "key": "<strong>31 cans.</strong> Equal sharing means divide: 1,023 ÷ 33 = 31."}, {"q": "A school collects 1,595 cans in 29 days, the same number each day. How many cans per day? <input class=\"ans\" data-a=\"55\" size=\"5\">", "key": "<strong>55 cans.</strong> Equal sharing means divide: 1,595 ÷ 29 = 55."}], [{"q": "Estimate 352 ÷ 6 using the compatible number 360: <input class=\"ans\" data-a=\"60\" size=\"5\">", "key": "<strong>60.</strong> 360 is close to 352 and divides evenly: 360 ÷ 6 = 60."}, {"q": "Estimate 483 ÷ 7 using the compatible number 490: <input class=\"ans\" data-a=\"70\" size=\"5\">", "key": "<strong>70.</strong> 490 is close to 483 and divides evenly: 490 ÷ 7 = 70."}, {"q": "Estimate 151 ÷ 3 using the compatible number 150: <input class=\"ans\" data-a=\"50\" size=\"5\">", "key": "<strong>50.</strong> 150 is close to 151 and divides evenly: 150 ÷ 3 = 50."}], [{"q": "Estimate 255 ÷ 6 using the compatible number 240: <input class=\"ans\" data-a=\"40\" size=\"5\">", "key": "<strong>40.</strong> 240 is close to 255 and divides evenly: 240 ÷ 6 = 40."}, {"q": "Estimate 172 ÷ 4 using the compatible number 160: <input class=\"ans\" data-a=\"40\" size=\"5\">", "key": "<strong>40.</strong> 160 is close to 172 and divides evenly: 160 ÷ 4 = 40."}, {"q": "Estimate 235 ÷ 4 using the compatible number 240: <input class=\"ans\" data-a=\"60\" size=\"5\">", "key": "<strong>60.</strong> 240 is close to 235 and divides evenly: 240 ÷ 4 = 60."}], [{"q": "3,810 ÷ 6 = <input class=\"ans\" data-a=\"635\" size=\"5\">", "key": "<strong>635.</strong> Check: 635 × 6 = 3,810."}, {"q": "774 ÷ 3 = <input class=\"ans\" data-a=\"258\" size=\"5\">", "key": "<strong>258.</strong> Check: 258 × 3 = 774."}, {"q": "3,464 ÷ 4 = <input class=\"ans\" data-a=\"866\" size=\"5\">", "key": "<strong>866.</strong> Check: 866 × 4 = 3,464."}], [{"q": "1,332 ÷ 36 = <input class=\"ans\" data-a=\"37\" size=\"5\">", "key": "<strong>37.</strong> Use partial quotients: 36 × 30 = 1,080, leaving 252; 36 × 7 = 252. 30 + 7 = 37."}, {"q": "1,740 ÷ 30 = <input class=\"ans\" data-a=\"58\" size=\"5\">", "key": "<strong>58.</strong> Use partial quotients: 30 × 50 = 1,500, leaving 240; 30 × 8 = 240. 50 + 8 = 58."}, {"q": "1,950 ÷ 30 = <input class=\"ans\" data-a=\"65\" size=\"5\">", "key": "<strong>65.</strong> Use partial quotients: 30 × 60 = 1,800, leaving 150; 30 × 5 = 150. 60 + 5 = 65."}], [{"q": "358 students are packed so each van holds 12. How many vans are needed for all of them? <input class=\"ans\" data-a=\"30\" size=\"5\">", "key": "<strong>30 vans.</strong> 358 ÷ 12 = 29 R10. The 10 left over still need a van, so round up."}, {"q": "529 students are packed so each van holds 24. How many vans are needed for all of them? <input class=\"ans\" data-a=\"23\" size=\"5\">", "key": "<strong>23 vans.</strong> 529 ÷ 24 = 22 R1. The 1 left over still need a van, so round up."}, {"q": "393 eggs are packed so each carton holds 15. How many cartons are needed for all of them? <input class=\"ans\" data-a=\"27\" size=\"5\">", "key": "<strong>27 cartons.</strong> 393 ÷ 15 = 26 R3. The 3 left over still need a carton, so round up."}]];
+var GRADED_TEXT = "Graded unit test: your teacher’s version, with different problems from Practice. Type your name and class, answer every problem, then click <strong>Check Answers</strong> once. Your answers lock and the score shows.";
+</script>
+<script>
+
+// Grades 4-5 answer checking: exact numbers, fractions in lowest terms (mixed or improper), text.
+function g45Parse(s){
+  s=String(s||'').trim().toLowerCase().replace(/[−–]/g,'-').replace(/\$/g,'').replace(/,/g,'').replace(/%$/,'');
+  var m=s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a;}
+  if(m){var w=+m[1],n=+m[2],d=+m[3];if(!d)return null;return {v:(w<0?-1:1)*(Math.abs(w)+n/d),frac:true,lowest:gcd(n,d)===1&&n<d};}
+  m=s.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+  if(m){var n2=+m[1],d2=+m[2];if(!d2)return null;return {v:n2/d2,frac:true,lowest:gcd(n2,d2)===1};}
+  s=s.replace(/\s+/g,'');
+  if(/^-?(\d+\.?\d*|\.\d+)$/.test(s))return {v:Number(s),frac:false,lowest:true};
+  return null;}
+function g45Text(s){return String(s||'').toLowerCase().replace(/[−–]/g,'-').replace(/\s+/g,'').replace(/,/g,'').replace(/\$/g,'');}
+function isCorrect(student, expected){
+  if(!expected)return null;
+  return String(expected).split('|').some(function(e){
+    var pe=g45Parse(e), ps=g45Parse(student);
+    if(pe&&ps){
+      if(Math.abs(pe.v-ps.v)>1e-9*Math.max(1,Math.abs(pe.v)))return false;
+      if(pe.frac&&!ps.frac)return false;
+      if(pe.frac)return ps.lowest;
+      return true;}
+    return g45Text(student)===g45Text(e);});
+}
+
+function graded(){return (new URLSearchParams(location.search).get('mode')||'').toLowerCase()==='graded';}
+function key(){return 'g45-'+location.pathname.split('/').pop();}
+function loadState(){try{return JSON.parse(localStorage.getItem(key()+'-graded')||'null');}catch(e){return null;}}
+function saveState(s){try{localStorage.setItem(key()+'-graded',JSON.stringify(s));}catch(e){}}
+function pickGraded(){
+  var st=loadState(); if(st&&Array.isArray(st.sel)&&st.sel.length===POOL.length&&st.sel.every(function(v,i){return v<POOL[i].length;}))return st;
+  st={sel:POOL.map(function(slot){return Math.floor(Math.random()*slot.length);})}; saveState(st); return st;}
+function render(items){
+  document.getElementById('qlist').innerHTML=items.map(function(it){return '<li>'+it.q+'</li>';}).join('');
+  document.getElementById('ak-list').innerHTML=items.map(function(it){return '<li>'+it.key+'</li>';}).join('');
+  var n=items.length; document.getElementById('qcount').textContent=n;
+  document.querySelectorAll('.qcount2').forEach(function(e){e.textContent=n;});}
+function practiceSave(){if(graded())return;var v=[].map.call(document.querySelectorAll('input.ans'),function(i){return i.value;});try{localStorage.setItem(key()+'-practice',JSON.stringify(v));}catch(e){}}
+function practiceLoad(){try{var v=JSON.parse(localStorage.getItem(key()+'-practice')||'null');if(v)document.querySelectorAll('input.ans').forEach(function(i,k){if(v[k]!=null)i.value=v[k];});}catch(e){}}
+function checkAll(){
+  var g=graded(),c=0,t=0;
+  document.querySelectorAll('.fix').forEach(function(n){n.remove();});
+  document.querySelectorAll('#qlist input.ans').forEach(function(i){
+    t++; var e=i.dataset.a; var s=i.value; var ok=s.trim()?isCorrect(s,e):false;
+    i.classList.toggle('correct',ok===true); i.classList.toggle('wrong',!ok&&(g||s.trim()!==''));
+    if(ok)c++;
+    if(g&&!ok){var f=document.createElement('span');f.className='fix';f.textContent='→ correct: '+String(e).split('|')[0];i.insertAdjacentElement('afterend',f);}
+  });
+  var p=t?Math.round(100*c/t):0, se=document.getElementById('score');
+  se.textContent=c+' / '+t+'  ('+p+'%)'; se.className='score '+(p>=90?'good':p>=70?'mid':'low');
+  if(g){
+    document.querySelectorAll('#qlist input.ans').forEach(function(i){i.readOnly=true;i.style.cursor='not-allowed';});
+    var b=document.getElementById('check-btn'); b.disabled=true; b.style.opacity='.55'; b.textContent='✓ Checked (locked)';
+    document.getElementById('reset-btn').style.display='none';
+    var st=loadState()||{};
+    if(!st.checkedAt){st.checkedAt=Date.now();st.answers=[].map.call(document.querySelectorAll('#qlist input.ans'),function(i){return i.value;});
+      st.name=document.getElementById('student-name').value;st.cls=document.getElementById('student-class').value;st.score=se.textContent;saveState(st);
+      document.getElementById('student-name').readOnly=true;document.getElementById('student-class').readOnly=true;}
+    if(!document.getElementById('lock-note')){var n=document.createElement('div');n.id='lock-note';n.className='note lock';
+      n.innerHTML='🔒 Your answers are locked. Show this screen to Dr. Park.';se.parentNode.insertAdjacentElement('afterend',n);}
+  }}
+function resetAll(){document.querySelectorAll('#qlist input.ans').forEach(function(i){i.value='';i.classList.remove('correct','wrong');});
+  document.querySelectorAll('.fix').forEach(function(n){n.remove();});var se=document.getElementById('score');se.textContent='—';se.className='score';practiceSave();}
+function setMode(m){var u=new URL(location.href);if(m==='graded')u.searchParams.set('mode','graded');else u.searchParams.delete('mode');location.href=u.toString();}
+function toggle(id){document.getElementById(id).classList.toggle('open');}
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList.contains('ans')){e.preventDefault();var a=[].slice.call(document.querySelectorAll('#qlist input.ans'));var i=a.indexOf(e.target);if(i>=0&&i<a.length-1)a[i+1].focus();else e.target.blur();}});
+document.addEventListener('DOMContentLoaded',function(){
+  var g=graded();
+  document.getElementById('mode-practice').className=g?'':'on-p';
+  document.getElementById('mode-graded').className=g?'on-g':'';
+  var badge=document.getElementById('mode-badge');
+  badge.textContent=g?'📝 Graded Mode':'📖 Practice Mode'; badge.style.background=g?'#fee2e2':'#dcfce7'; badge.style.color=g?'#7f1d1d':'#14532d';
+  if(g){
+    var st=pickGraded(); render(st.sel.map(function(v,i){return POOL[i][v];}));
+    document.querySelector('.name-bar').classList.add('show');
+    document.getElementById('reveal-ak').style.display='none';
+    document.getElementById('instructions').innerHTML=GRADED_TEXT;
+    if(st.checkedAt){
+      document.querySelectorAll('#qlist input.ans').forEach(function(i,k){if(st.answers&&st.answers[k]!=null)i.value=st.answers[k];});
+      document.getElementById('student-name').value=st.name||'';document.getElementById('student-class').value=st.cls||'';
+      var n=document.createElement('div');n.className='note prior';
+      n.innerHTML='⚠️ This was already checked on <strong>'+new Date(st.checkedAt).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'</strong>. Your answers and score are shown below. Graded mode can be taken only once.';
+      document.querySelector('main').insertBefore(n,document.querySelector('main').firstChild);
+      checkAll();
+    }
+  } else {
+    render(PRACTICE); practiceLoad();
+    document.getElementById('qlist').addEventListener('input',practiceSave);
+  }
+});
+</script>
+</body></html>

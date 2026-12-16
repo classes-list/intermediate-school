@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Area Model: Multiply 2 Digits — Grade 4 Visual Explorer</title>
+<style>
+:root { --navy:#1a2a4a; --gold:#b8860b; --green:#059669; --red:#dc2626; --purple:#7c3aed; --blue:#0369a1; --orange:#ea580c; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI', Tahoma, sans-serif; background:linear-gradient(135deg,#dbeafe 0%,#fef3c7 50%,#f5e6ff 100%); color:#1f2937; min-height:100vh; padding:20px 14px; line-height:1.55; }
+.container { max-width:1000px; margin:0 auto; }
+header { text-align:center; margin-bottom:20px; }
+.eyebrow { display:inline-block; background:var(--navy); color:#fff; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.14em; padding:5px 14px; border-radius:999px; margin-bottom:10px; }
+h1 { font-size:1.9rem; font-weight:900; color:var(--navy); margin-bottom:8px; }
+.tagline { color:#64748b; font-size:1rem; font-style:italic; }
+.back-link { display:inline-block; background:#FFD100; color:var(--navy); border:1.5px solid var(--gold); padding:9px 18px; border-radius:8px; text-decoration:none; font-weight:800; font-size:.9rem; margin-bottom:14px; }
+.back-link:hover { background:var(--gold); color:#fff; }
+.big-idea { background:linear-gradient(120deg,#fef3c7,#fef08a); border:2px solid var(--gold); border-radius:10px; padding:14px 18px; margin:16px 0; color:#78350f; }
+.card { background:#fff; border-radius:14px; padding:22px 26px; box-shadow:0 4px 14px rgba(0,0,0,0.08); margin:22px 0; border-top:5px solid var(--blue); }
+.card h2 { font-size:1.35rem; font-weight:900; color:var(--navy); margin-bottom:8px; }
+.problem-text { background:#f1f5f9; padding:12px 16px; border-left:4px solid var(--navy); border-radius:6px; margin:12px 0 16px; }
+.controls { display:flex; gap:16px; flex-wrap:wrap; align-items:center; background:#f8fafc; padding:14px 16px; border:1px solid #cbd5e1; border-radius:8px; margin:12px 0; justify-content:center; }
+.controls label { font-weight:700; color:var(--navy); display:flex; align-items:center; gap:6px; }
+.controls input[type=number], .controls select, .controls input[type=text] { padding:6px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:inherit; font-size:.95rem; width:90px; }
+.controls select { width:auto; }
+.controls input[type=range] { width:170px; }
+.controls button, .vbtn { padding:8px 14px; border-radius:8px; border:1.5px solid #1e40af; background:#2563eb; color:#fff; font-weight:800; cursor:pointer; font-family:inherit; font-size:.92rem; }
+.controls button.alt, .vbtn.alt { background:#f1f5f9; color:var(--navy); border-color:#cbd5e1; }
+.stage { display:flex; justify-content:center; margin:10px 0; overflow-x:auto; }
+.stage svg { max-width:100%; height:auto; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; }
+.readout { text-align:center; font-size:1.3rem; font-weight:900; color:var(--navy); margin:12px 0; }
+.readout small { display:block; font-size:.92rem; font-weight:700; color:#475569; margin-top:4px; }
+.tip { background:#eff6ff; border-left:4px solid var(--blue); padding:10px 14px; border-radius:6px; margin:10px 0; font-size:.94rem; }
+.steps { background:#f0fdf4; border-left:4px solid var(--green); padding:10px 14px; border-radius:6px; margin:10px 0; font-size:.95rem; font-family:Consolas,'Courier New',monospace; white-space:pre-wrap; }
+table.vt { border-collapse:collapse; margin:10px auto; font-size:.95rem; background:#fff; }
+table.vt th { background:var(--navy); color:#fff; padding:8px 12px; }
+table.vt td { padding:8px 12px; border:1px solid #e2e8f0; text-align:center; font-weight:700; }
+footer { text-align:center; margin-top:24px; color:#64748b; font-size:.82rem; padding-top:16px; border-top:1px dashed #cbd5e1; }
+</style>
+</head>
+<body>
+<div class="container">
+<a href="msos-math-4.html#unit=t04-multiply-2digit" class="back-link">← Back to Unit</a>
+<header>
+  <div class="eyebrow">Math 4 · Topic 4 · Visual Explorer</div>
+  <h1>🟦 Area Model: Multiply 2 Digits</h1>
+  <p class="tagline">Split both factors into tens and ones. Four boxes, four partial products.</p>
+</header>
+<div class="big-idea"><strong>The big idea:</strong> 37 × 24 = (30 + 7) × (20 + 4). The four boxes are 30 × 20, 30 × 4, 7 × 20 and 7 × 4. Add them.</div>
+<section class="card">
+<h2>🎯 Try It: Build the Rectangle</h2>
+<div class="controls"><label>Top factor: <input type="number" id="amA" value="37" min="2" max="99" oninput="amDraw()"></label>
+<label>Side factor: <input type="number" id="amB" value="24" min="2" max="99" oninput="amDraw()"></label></div>
+<div class="stage"><svg id="amSvg" width="620" height="340"></svg></div><div class="readout" id="amRead"></div>
+</section>
+<footer>Mary, Star of the Sea School · Math 4 · Multiply by 2-Digit Numbers · Dr. Park</footer>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
+function $(id){return document.getElementById(id);}
+function fmt(n,d){if(d==null)d=6;const r=Math.round(n*Math.pow(10,d))/Math.pow(10,d);return r.toLocaleString('en-US',{maximumFractionDigits:d});}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=b;b=a%b;a=t;}return a;}
+
+function parts(n){const s=String(n);return s.split('').map((d,i)=>+d*Math.pow(10,s.length-1-i)).filter(v=>v>0);}
+function amDraw(){const a=Math.max(1,Math.min(99,+$('amA').value||1)),b=Math.max(1,Math.min(99,+$('amB').value||1));const svg=$('amSvg');svg.innerHTML='';
+ const pa=parts(a),pb=parts(b);const W=520,H=250,x0=80,y0=40;let x=x0;const cols=['#dbeafe','#dcfce7','#fef3c7','#fce7f3','#ede9fe','#cffafe'];let k=0,sum=[];
+ pa.forEach(va=>{const w=Math.max(60,W*va/a);let y=y0;svg.appendChild(el('text',{x:x+w/2,y:y0-10,'font-size':16,'font-weight':800,fill:'#1e40af','text-anchor':'middle'},va.toLocaleString()));
+  pb.forEach(vb=>{const h=Math.max(50,H*vb/b);svg.appendChild(el('rect',{x:x,y:y,width:w,height:h,fill:cols[k++%6],stroke:'#1a2a4a','stroke-width':1.5}));
+   svg.appendChild(el('text',{x:x+w/2,y:y+h/2+6,'font-size':16,'font-weight':800,fill:'#1a2a4a','text-anchor':'middle'},(va*vb).toLocaleString()));sum.push(va*vb);
+   if(x===x0)svg.appendChild(el('text',{x:x0-10,y:y+h/2+6,'font-size':16,'font-weight':800,fill:'#b45309','text-anchor':'end'},vb.toLocaleString()));y+=h;});x+=w;});
+ svg.setAttribute('viewBox','0 0 '+(x+20)+' '+(y0+H+Math.max(0,pb.length*50-H)+60));
+ $('amRead').innerHTML=a+' × '+b+' = '+(a*b).toLocaleString()+'<small>'+sum.map(v=>v.toLocaleString()).join(' + ')+' = '+(a*b).toLocaleString()+'</small>';}
+amDraw();
+</script>
+</body></html>

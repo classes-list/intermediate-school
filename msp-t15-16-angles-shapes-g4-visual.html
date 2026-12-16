@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angle Maker &amp; Shape Shifter — Grade 4 Visual Explorer</title>
+<style>
+:root { --navy:#1a2a4a; --gold:#b8860b; --green:#059669; --red:#dc2626; --purple:#7c3aed; --blue:#0369a1; --orange:#ea580c; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI', Tahoma, sans-serif; background:linear-gradient(135deg,#dbeafe 0%,#fef3c7 50%,#f5e6ff 100%); color:#1f2937; min-height:100vh; padding:20px 14px; line-height:1.55; }
+.container { max-width:1000px; margin:0 auto; }
+header { text-align:center; margin-bottom:20px; }
+.eyebrow { display:inline-block; background:var(--navy); color:#fff; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.14em; padding:5px 14px; border-radius:999px; margin-bottom:10px; }
+h1 { font-size:1.9rem; font-weight:900; color:var(--navy); margin-bottom:8px; }
+.tagline { color:#64748b; font-size:1rem; font-style:italic; }
+.back-link { display:inline-block; background:#FFD100; color:var(--navy); border:1.5px solid var(--gold); padding:9px 18px; border-radius:8px; text-decoration:none; font-weight:800; font-size:.9rem; margin-bottom:14px; }
+.back-link:hover { background:var(--gold); color:#fff; }
+.big-idea { background:linear-gradient(120deg,#fef3c7,#fef08a); border:2px solid var(--gold); border-radius:10px; padding:14px 18px; margin:16px 0; color:#78350f; }
+.card { background:#fff; border-radius:14px; padding:22px 26px; box-shadow:0 4px 14px rgba(0,0,0,0.08); margin:22px 0; border-top:5px solid var(--blue); }
+.card h2 { font-size:1.35rem; font-weight:900; color:var(--navy); margin-bottom:8px; }
+.problem-text { background:#f1f5f9; padding:12px 16px; border-left:4px solid var(--navy); border-radius:6px; margin:12px 0 16px; }
+.controls { display:flex; gap:16px; flex-wrap:wrap; align-items:center; background:#f8fafc; padding:14px 16px; border:1px solid #cbd5e1; border-radius:8px; margin:12px 0; justify-content:center; }
+.controls label { font-weight:700; color:var(--navy); display:flex; align-items:center; gap:6px; }
+.controls input[type=number], .controls select, .controls input[type=text] { padding:6px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:inherit; font-size:.95rem; width:90px; }
+.controls select { width:auto; }
+.controls input[type=range] { width:170px; }
+.controls button, .vbtn { padding:8px 14px; border-radius:8px; border:1.5px solid #1e40af; background:#2563eb; color:#fff; font-weight:800; cursor:pointer; font-family:inherit; font-size:.92rem; }
+.controls button.alt, .vbtn.alt { background:#f1f5f9; color:var(--navy); border-color:#cbd5e1; }
+.stage { display:flex; justify-content:center; margin:10px 0; overflow-x:auto; }
+.stage svg { max-width:100%; height:auto; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; }
+.readout { text-align:center; font-size:1.3rem; font-weight:900; color:var(--navy); margin:12px 0; }
+.readout small { display:block; font-size:.92rem; font-weight:700; color:#475569; margin-top:4px; }
+.tip { background:#eff6ff; border-left:4px solid var(--blue); padding:10px 14px; border-radius:6px; margin:10px 0; font-size:.94rem; }
+.steps { background:#f0fdf4; border-left:4px solid var(--green); padding:10px 14px; border-radius:6px; margin:10px 0; font-size:.95rem; font-family:Consolas,'Courier New',monospace; white-space:pre-wrap; }
+table.vt { border-collapse:collapse; margin:10px auto; font-size:.95rem; background:#fff; }
+table.vt th { background:var(--navy); color:#fff; padding:8px 12px; }
+table.vt td { padding:8px 12px; border:1px solid #e2e8f0; text-align:center; font-weight:700; }
+footer { text-align:center; margin-top:24px; color:#64748b; font-size:.82rem; padding-top:16px; border-top:1px dashed #cbd5e1; }
+</style>
+</head>
+<body>
+<div class="container">
+<a href="msos-math-4.html#unit=t15-16-angles-shapes" class="back-link">← Back to Unit</a>
+<header>
+  <div class="eyebrow">Math 4 · Topics 15–16 · Visual Explorer</div>
+  <h1>📐 Angle Maker & Shape Shifter</h1>
+  <p class="tagline">Turn a ray to make any angle, then bend a parallelogram and watch its names change.</p>
+</header>
+<div class="big-idea"><strong>The big idea:</strong> A full turn is 360°. A right angle is a 1/4 turn (90°). Angles less than 90° are acute; between 90° and 180° are obtuse.</div>
+<section class="card">
+<h2>🎯 Try It: Turn the Ray</h2>
+<div class="controls"><label>Angle <input type="range" id="anD" min="0" max="360" value="60" oninput="anDraw()"><span id="anDv"></span>°</label>
+<button class="alt" onclick="anSet(90)">90°</button><button class="alt" onclick="anSet(180)">180°</button><button class="alt" onclick="anSet(45)">45°</button><button class="alt" onclick="anSet(120)">120°</button></div>
+<div class="stage"><svg id="anSvg" viewBox="0 0 420 300" width="420" height="300"></svg></div><div class="readout" id="anRead"></div>
+</section>
+<section class="card">
+<h2>🎯 Try It: Bend the Parallelogram</h2>
+<div class="controls"><label>Base <input type="range" id="qsA" min="2" max="8" value="6" oninput="qsDraw()"><span id="qsAv"></span></label>
+<label>Side <input type="range" id="qsB" min="2" max="8" value="4" oninput="qsDraw()"><span id="qsBv"></span></label>
+<label>Angle <input type="range" id="qsG" min="45" max="135" step="5" value="70" oninput="qsDraw()"><span id="qsGv"></span>°</label></div>
+<div class="stage"><svg id="qsSvg" viewBox="0 0 520 300" width="520" height="300"></svg></div><div class="readout" id="qsRead"></div>
+</section>
+<section class="card">
+<h2>🔺 Triangle Angle Check</h2>
+<div class="controls"><label>Angle A <input type="number" id="ta" value="60" min="1" max="178" oninput="taDraw()"></label><label>Angle B <input type="number" id="tb" value="60" min="1" max="178" oninput="taDraw()"></label></div><div class="readout" id="taRead"></div>
+</section>
+<footer>Mary, Star of the Sea School · Math 4 · Angles, Lines & 2D Shapes · Dr. Park</footer>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
+function $(id){return document.getElementById(id);}
+function fmt(n,d){if(d==null)d=6;const r=Math.round(n*Math.pow(10,d))/Math.pow(10,d);return r.toLocaleString('en-US',{maximumFractionDigits:d});}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=b;b=a%b;a=t;}return a;}
+
+function anSet(v){$('anD').value=v;anDraw();}
+function anDraw(){const d=+$('anD').value;$('anDv').textContent=d;const svg=$('anSvg');svg.innerHTML='';const cx=210,cy=150,R=120,r=d*Math.PI/180;
+ for(let k=0;k<360;k+=30){const a=k*Math.PI/180;svg.appendChild(el('line',{x1:cx+(R+6)*Math.cos(a),y1:cy-(R+6)*Math.sin(a),x2:cx+(R+14)*Math.cos(a),y2:cy-(R+14)*Math.sin(a),stroke:'#94a3b8','stroke-width':2}));}
+ if(d>0&&d<360){const lg=d>180?1:0;svg.appendChild(el('path',{d:'M'+cx+','+cy+' L'+(cx+50)+','+cy+' A50,50 0 '+lg+',0 '+(cx+50*Math.cos(r))+','+(cy-50*Math.sin(r))+' Z',fill:'#fde68a',stroke:'#f59e0b'}));}
+ if(d===360)svg.appendChild(el('circle',{cx:cx,cy:cy,r:50,fill:'#fde68a',stroke:'#f59e0b'}));
+ if(d===90)svg.appendChild(el('rect',{x:cx,y:cy-16,width:16,height:16,fill:'none',stroke:'#dc2626','stroke-width':2}));
+ svg.appendChild(el('line',{x1:cx,y1:cy,x2:cx+R,y2:cy,stroke:'#1a2a4a','stroke-width':4}));svg.appendChild(el('line',{x1:cx,y1:cy,x2:cx+R*Math.cos(r),y2:cy-R*Math.sin(r),stroke:'#2563eb','stroke-width':4}));
+ svg.appendChild(el('circle',{cx:cx,cy:cy,r:5,fill:'#1a2a4a'}));
+ const kind=d===0?'zero angle':d<90?'acute':d===90?'right':d<180?'obtuse':d===180?'straight':d<360?'reflex (more than a straight angle)':'full turn';
+ const g=(a,b)=>b?g(b,a%b):a;const k=g(d,360);
+ $('anRead').innerHTML=d+'° — '+kind+'<small>'+(d?d/k+'/'+360/k+' of a full turn':'no turn')+' · '+(360-d)+'° more makes a full turn</small>';}
+anDraw();
+function qsDraw(){const a=+$('qsA').value,b=+$('qsB').value,g=+$('qsG').value;$('qsAv').textContent=a;$('qsBv').textContent=b;$('qsGv').textContent=g;const svg=$('qsSvg');svg.innerHTML='';
+ const s=40,r=g*Math.PI/180,ox=80,oy=250;const p=[[ox,oy],[ox+a*s,oy],[ox+a*s+b*s*Math.cos(r),oy-b*s*Math.sin(r)],[ox+b*s*Math.cos(r),oy-b*s*Math.sin(r)]];
+ svg.appendChild(el('polygon',{points:p.map(q=>q.join(',')).join(' '),fill:'#dbeafe',stroke:'#1e40af','stroke-width':3}));
+ svg.appendChild(el('text',{x:ox+a*s/2,y:oy+24,'font-size':14,'font-weight':800,fill:'#b45309','text-anchor':'middle'},a));svg.appendChild(el('text',{x:ox+b*s*Math.cos(r)/2-14,y:oy-b*s*Math.sin(r)/2,'font-size':14,'font-weight':800,fill:'#b45309','text-anchor':'end'},b));
+ svg.appendChild(el('text',{x:ox+26,y:oy-10,'font-size':13,'font-weight':800,fill:'#7c3aed'},g+'°'));
+ const names=['quadrilateral','parallelogram'];if(g===90)names.push('rectangle');if(a===b)names.push('rhombus');if(g===90&&a===b)names.push('square');
+ $('qsRead').innerHTML=names.map(n=>'✓ '+n).join(' &nbsp; ')+'<small>'+(g===90?'4 right angles':'no right angles')+'; '+(a===b?'4 equal sides':'opposite sides equal')+'; 2 pairs of parallel sides</small>';}
+function taDraw(){const A=+$('ta').value,B=+$('tb').value,C=180-A-B;if(!(A>0&&B>0&&C>0)){$('taRead').innerHTML='Those angles add to 180° or more — no triangle!';return;}
+ const big=Math.max(A,B,C),k=big===90?'right':big>90?'obtuse':'acute';const eq=(A===B)+(B===C)+(A===C);
+ $('taRead').innerHTML='Angle C = 180 − '+A+' − '+B+' = '+C+'°<small>'+k+' triangle'+(eq===3?', equilateral':eq?', isosceles':', scalene')+' (equal angles sit across from equal sides)</small>';}
+qsDraw();taDraw();
+</script>
+</body></html>

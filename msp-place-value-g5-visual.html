@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Place Value Explorer — Grade 5 Visual Explorer</title>
+<style>
+:root { --navy:#1a2a4a; --gold:#b8860b; --green:#059669; --red:#dc2626; --purple:#7c3aed; --blue:#0369a1; --orange:#ea580c; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI', Tahoma, sans-serif; background:linear-gradient(135deg,#dbeafe 0%,#fef3c7 50%,#f5e6ff 100%); color:#1f2937; min-height:100vh; padding:20px 14px; line-height:1.55; }
+.container { max-width:1000px; margin:0 auto; }
+header { text-align:center; margin-bottom:20px; }
+.eyebrow { display:inline-block; background:var(--navy); color:#fff; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.14em; padding:5px 14px; border-radius:999px; margin-bottom:10px; }
+h1 { font-size:1.9rem; font-weight:900; color:var(--navy); margin-bottom:8px; }
+.tagline { color:#64748b; font-size:1rem; font-style:italic; }
+.back-link { display:inline-block; background:#FFD100; color:var(--navy); border:1.5px solid var(--gold); padding:9px 18px; border-radius:8px; text-decoration:none; font-weight:800; font-size:.9rem; margin-bottom:14px; }
+.back-link:hover { background:var(--gold); color:#fff; }
+.big-idea { background:linear-gradient(120deg,#fef3c7,#fef08a); border:2px solid var(--gold); border-radius:10px; padding:14px 18px; margin:16px 0; color:#78350f; }
+.card { background:#fff; border-radius:14px; padding:22px 26px; box-shadow:0 4px 14px rgba(0,0,0,0.08); margin:22px 0; border-top:5px solid var(--blue); }
+.card h2 { font-size:1.35rem; font-weight:900; color:var(--navy); margin-bottom:8px; }
+.problem-text { background:#f1f5f9; padding:12px 16px; border-left:4px solid var(--navy); border-radius:6px; margin:12px 0 16px; }
+.controls { display:flex; gap:16px; flex-wrap:wrap; align-items:center; background:#f8fafc; padding:14px 16px; border:1px solid #cbd5e1; border-radius:8px; margin:12px 0; justify-content:center; }
+.controls label { font-weight:700; color:var(--navy); display:flex; align-items:center; gap:6px; }
+.controls input[type=number], .controls select, .controls input[type=text] { padding:6px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:inherit; font-size:.95rem; width:90px; }
+.controls select { width:auto; }
+.controls input[type=range] { width:170px; }
+.controls button, .vbtn { padding:8px 14px; border-radius:8px; border:1.5px solid #1e40af; background:#2563eb; color:#fff; font-weight:800; cursor:pointer; font-family:inherit; font-size:.92rem; }
+.controls button.alt, .vbtn.alt { background:#f1f5f9; color:var(--navy); border-color:#cbd5e1; }
+.stage { display:flex; justify-content:center; margin:10px 0; overflow-x:auto; }
+.stage svg { max-width:100%; height:auto; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; }
+.readout { text-align:center; font-size:1.3rem; font-weight:900; color:var(--navy); margin:12px 0; }
+.readout small { display:block; font-size:.92rem; font-weight:700; color:#475569; margin-top:4px; }
+.tip { background:#eff6ff; border-left:4px solid var(--blue); padding:10px 14px; border-radius:6px; margin:10px 0; font-size:.94rem; }
+.steps { background:#f0fdf4; border-left:4px solid var(--green); padding:10px 14px; border-radius:6px; margin:10px 0; font-size:.95rem; font-family:Consolas,'Courier New',monospace; white-space:pre-wrap; }
+table.vt { border-collapse:collapse; margin:10px auto; font-size:.95rem; background:#fff; }
+table.vt th { background:var(--navy); color:#fff; padding:8px 12px; }
+table.vt td { padding:8px 12px; border:1px solid #e2e8f0; text-align:center; font-weight:700; }
+footer { text-align:center; margin-top:24px; color:#64748b; font-size:.82rem; padding-top:16px; border-top:1px dashed #cbd5e1; }
+</style>
+</head>
+<body>
+<div class="container">
+<a href="msos-math-5.html#unit=place-value" class="back-link">← Back to Unit</a>
+<header>
+  <div class="eyebrow">Math 5 · Unit 1 · Visual Explorer</div>
+  <h1>🔢 Place Value Explorer</h1>
+  <p class="tagline">Type a number, then slide its digits with × 10 and ÷ 10. Round it on a number line.</p>
+</header>
+<div class="big-idea"><strong>The big idea:</strong> A digit’s value depends on its place. Each place to the left is worth <strong>10 times</strong> as much; each place to the right is worth <strong>one tenth</strong> as much.</div>
+<section class="card">
+<h2>🎯 Try It: Slide the Digits</h2>
+<div class="problem-text">Type a number and press <strong>Show</strong>. Then press <strong>× 10</strong> or <strong>÷ 10</strong> and watch every digit move one place.</div>
+<div class="controls"><label>Number: <input type="text" id="pvIn" value="45.6" style="width:130px"></label><button onclick="pvSet()">Show</button>
+<button onclick="pvShift(1)">× 10</button><button onclick="pvShift(-1)">÷ 10</button><button class="alt" onclick="pvSet()">↺ Reset</button></div>
+<div class="stage"><svg id="pvSvg" width="660" height="150"></svg></div><div class="readout" id="pvRead"></div>
+<div class="tip"><strong>Notice:</strong> the digits move, but the decimal point stays put. × 100 is the same as pressing × 10 twice.</div>
+</section>
+<section class="card">
+<h2>📍 Round on a Number Line</h2>
+<div class="problem-text">Pick a number and a place. The number line shows the two choices and the halfway point.</div>
+<div class="controls"><label>Number: <input type="text" id="rdIn" value="3.657" style="width:120px" oninput="rdDraw()"></label>
+<label>Round to: <select id="rdTo" onchange="rdDraw()"><option value="1">nearest whole number</option><option value="0.1" selected>nearest tenth</option><option value="0.01">nearest hundredth</option></select></label></div>
+<div class="stage"><svg id="rdSvg" viewBox="0 0 640 150" width="640" height="150"></svg></div><div class="readout" id="rdRead"></div>
+<div class="tip"><strong>Rule:</strong> look one place to the right of where you are rounding. 5 or more → round up. 4 or less → stay.</div>
+</section>
+<footer>Mary, Star of the Sea School · Math 5 · Understand Place Value · Dr. Park</footer>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
+function $(id){return document.getElementById(id);}
+function fmt(n,d){if(d==null)d=6;const r=Math.round(n*Math.pow(10,d))/Math.pow(10,d);return r.toLocaleString('en-US',{maximumFractionDigits:d});}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=b;b=a%b;a=t;}return a;}
+const PV_PLACES=[[3,'Thousands'],[2,'Hundreds'],[1,'Tens'],[0,'Ones'],[-1,'Tenths'],[-2,'Hundredths'],[-3,'Thousandths']],PV_HI=3,PV_LO=-3;
+// ---- Place value: digits slide when you multiply or divide by 10
+let pvDigits={}, pvMoves=0;
+function pvParse(s){const m=String(s).replace(/,/g,'').match(/^(\d*)(?:\.(\d*))?$/);if(!m)return null;const d={};const ip=m[1]||'0',fp=m[2]||'';
+  for(let i=0;i<ip.length;i++)d[ip.length-1-i]=+ip[i];for(let i=0;i<fp.length;i++)d[-1-i]=+fp[i];return d;}
+function pvToStr(d){const ks=Object.keys(d).map(Number).filter(k=>d[k]);if(!ks.length)return '0';const hi=Math.max(0,...ks),lo=Math.min(0,...ks);
+  let s='';for(let k=hi;k>=lo;k--){if(k===-1)s+='.';s+=(d[k]||0);}if(lo>=0)return Number(s).toLocaleString('en-US');const [a,b]=s.split('.');return Number(a).toLocaleString('en-US')+'.'+b;}
+function pvDraw(){const svg=$('pvSvg');svg.innerHTML='';const W=PV_PLACES.length*84+(PV_PLACES.some(p=>p[0]===-1)?26:0)+28;svg.setAttribute('viewBox','0 0 '+W+' 130');svg.setAttribute('width',W);
+  const nz=Object.keys(pvDigits).map(Number).filter(k=>pvDigits[k]);const hi=Math.max(0,...nz),lo=Math.min(0,...nz);
+  const cols=['#1e40af','#0f766e','#b45309','#7c3aed','#be123c','#0369a1','#4d7c0f'];let x=14;
+  PV_PLACES.forEach(([k,name],i)=>{if(k===-1){svg.appendChild(el('circle',{cx:x+12,cy:95,r:6,fill:'#1a2a4a'}));x+=26;}
+    const c=cols[i%cols.length];
+    svg.appendChild(el('rect',{x:x+2,y:20,width:80,height:32,rx:5,fill:c}));svg.appendChild(el('text',{x:x+42,y:41,'font-size':name.length>14?8.5:name.length>11?10:12,'font-weight':800,fill:'#fff','text-anchor':'middle'},name));
+    svg.appendChild(el('rect',{x:x+2,y:58,width:80,height:56,rx:6,fill:'#fff',stroke:c,'stroke-width':2.5}));
+    svg.appendChild(el('text',{x:x+42,y:98,'font-size':32,'font-weight':800,fill:'#1a2a4a','text-anchor':'middle'},(k<=hi&&k>=lo)?String(pvDigits[k]||0):''));x+=84;});
+  $('pvRead').innerHTML=pvToStr(pvDigits)+'<small>'+(pvMoves===0?'Your starting number':pvMoves>0?'= start × '+Math.pow(10,pvMoves).toLocaleString('en-US'):'= start ÷ '+Math.pow(10,-pvMoves).toLocaleString('en-US'))+'</small>';}
+function pvSet(){const d=pvParse($('pvIn').value);if(!d){$('pvRead').textContent='Type a number like 45.6';return;}pvDigits=d;pvMoves=0;pvDraw();}
+function pvShift(k){const nd={};let ok=true;for(const p in pvDigits){const q=+p+k;if(pvDigits[p]&&(q>PV_HI||q<PV_LO))ok=false;nd[q]=pvDigits[p];}
+  if(!ok){$('pvRead').innerHTML=pvToStr(pvDigits)+'<small>That would slide a digit off the chart. Try the other button.</small>';return;}pvDigits=nd;pvMoves+=k;pvDraw();}
+
+// ---- Rounding on a number line
+function rdDraw(){const v=parseFloat(String($('rdIn').value).replace(/,/g,''));const step=parseFloat($('rdTo').value);const svg=$('rdSvg');svg.innerHTML='';
+  if(!isFinite(v)){$('rdRead').textContent='Type a number';return;}
+  const dec=Math.max(0,-Math.floor(Math.log10(step)+1e-9))+1;
+  const lo=Math.floor(v/step+1e-9)*step, hi=lo+step, mid=lo+step/2, ans=(v>=mid-1e-9)?hi:lo;
+  const x0=50,x1=590,y=80,X=t=>x0+(t-lo)/(hi-lo)*(x1-x0);
+  svg.appendChild(el('line',{x1:x0-14,y1:y,x2:x1+14,y2:y,stroke:'#1a2a4a','stroke-width':3}));
+  for(let i=0;i<=10;i++){const t=lo+i*step/10;svg.appendChild(el('line',{x1:X(t),y1:y-(i%10?7:12),x2:X(t),y2:y+(i%10?7:12),stroke:'#1a2a4a','stroke-width':i%10?1:2}));}
+  svg.appendChild(el('text',{x:X(lo),y:y+34,'font-size':16,'font-weight':800,fill:'#1a2a4a','text-anchor':'middle'},fmt(lo,dec)));
+  svg.appendChild(el('text',{x:X(hi),y:y+34,'font-size':16,'font-weight':800,fill:'#1a2a4a','text-anchor':'middle'},fmt(hi,dec)));
+  svg.appendChild(el('line',{x1:X(mid),y1:y-26,x2:X(mid),y2:y+16,stroke:'#7c3aed','stroke-width':2,'stroke-dasharray':'5 4'}));
+  svg.appendChild(el('text',{x:X(mid),y:y+52,'font-size':13,'font-weight':800,fill:'#7c3aed','text-anchor':'middle'},'halfway '+fmt(mid,dec+1)));
+  svg.appendChild(el('circle',{cx:X(v),cy:y,r:9,fill:'#dc2626'}));
+  svg.appendChild(el('text',{x:X(v),y:y-20,'font-size':15,'font-weight':800,fill:'#dc2626','text-anchor':'middle'},fmt(v,6)));
+  svg.appendChild(el('circle',{cx:X(ans),cy:y,r:13,fill:'none',stroke:'#059669','stroke-width':4}));
+  $('rdRead').innerHTML=fmt(v,6)+' rounds to '+fmt(ans,dec)+'<small>'+(ans===hi?'It is at or past the halfway point, so it rounds UP.':'It is before the halfway point, so it rounds DOWN (stays).')+'</small>';}
+
+pvSet(); rdDraw();
+</script>
+</body></html>

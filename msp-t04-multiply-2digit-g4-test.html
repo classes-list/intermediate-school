@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiply by 2-Digit Numbers — Grade 4 Unit Test</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#1a2a4a;--gold:#FFD100;--gold-deep:#b8860b;--ink:#1f2937;--dim:#64748b;--accent:#2563eb;--accent-deep:#1e40af;--accent-soft:#dbeafe}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#dbeafe 0%,#fef3c7 50%,#f5e6ff 100%);color:var(--ink);min-height:100vh;padding:24px 16px;line-height:1.6}
+.container{max-width:900px;margin:0 auto}
+header{text-align:center;margin-bottom:20px}
+.eyebrow{display:inline-block;background:var(--accent);color:#fff;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+h1{font-size:2rem;font-weight:900;line-height:1.1;color:var(--navy);margin-bottom:6px}
+.tagline{color:var(--dim);font-size:.98rem;font-style:italic}
+.back-to-unit{display:inline-block;background:var(--gold);color:var(--navy);border:1.5px solid var(--gold-deep);padding:9px 18px;border-radius:8px;font-weight:800;font-size:.92rem;text-decoration:none;margin-bottom:16px;box-shadow:0 2px 6px rgba(184,134,11,0.25);cursor:pointer}
+.back-to-unit:hover{background:var(--gold-deep);color:#fff;transform:translateX(-2px)}
+main{background:#fff;border-radius:14px;padding:22px 26px;box-shadow:0 4px 14px rgba(0,0,0,0.07);border-top:5px solid var(--accent)}
+main h2{color:var(--accent-deep);font-size:1.3rem;font-weight:800;margin-bottom:10px}
+.instructions{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:8px;padding:10px 14px;margin:8px 0 20px;font-size:.95rem}
+ol.qlist{list-style:none;counter-reset:q;padding:0}
+ol.qlist>li{counter-increment:q;position:relative;padding:12px 0 12px 42px;border-bottom:1px dashed #d1d5db}
+ol.qlist>li:last-child{border-bottom:none}
+ol.qlist>li::before{content:counter(q);position:absolute;left:0;top:12px;width:30px;height:30px;background:var(--accent);color:#fff;border-radius:50%;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.answer-line{display:inline-block;min-width:150px;border-bottom:1.5px solid #64748b;margin-left:6px}
+.reveal-btn{display:inline-block;background:var(--gold);color:var(--navy);border:1px solid var(--gold-deep);padding:10px 18px;border-radius:6px;font-weight:800;font-size:.95rem;cursor:pointer;margin:16px 0 6px}
+.reveal-btn:hover{background:var(--gold-deep);color:#fff}
+.ak{display:none;background:#ecfccb;border-left:5px solid #65a30d;padding:12px 16px;border-radius:6px;margin:10px 0;font-size:.92rem}
+.ak.open{display:block}
+.ak h4{color:#3f6212;margin-bottom:8px;font-size:1rem}
+footer{text-align:center;margin-top:24px;color:var(--dim);font-size:.82rem;padding-top:16px;border-top:1px dashed #cbd5e1}
+@media print{body{background:#fff;padding:0} main{box-shadow:none;border:1px solid #cbd5e1} .reveal-btn{display:none} .ak{display:block} .back-to-unit{display:none}}
+
+/* --- Digital fillable additions --- */
+input.ans { display:inline-block; min-width:120px; max-width:280px; padding:5px 10px; margin-left:6px; border:1.5px solid #94a3b8; border-radius:6px; font-family:inherit; font-size:.98rem; font-weight:700; background:#fff; color:#1f2937; transition:all .15s ease; }
+input.ans:focus { outline:none; border-color:#2563eb; box-shadow:0 0 0 3px rgba(37,99,235,.15); }
+input.ans.correct { background:#dcfce7; border-color:#16a34a; color:#14532d; }
+input.ans.wrong { background:#fee2e2; border-color:#dc2626; color:#7f1d1d; }
+input.ans.nocheck { background:#f8fafc; border-color:#cbd5e1; color:#334155; }
+.check-btn { display:inline-block; background:#2563eb; color:#fff; border:1px solid #1e40af; padding:10px 18px; border-radius:6px; font-weight:800; font-size:.95rem; cursor:pointer; margin:16px 8px 6px 0; }
+.check-btn:hover { background:#1e40af; }
+.reset-btn { display:inline-block; background:#f1f5f9; color:#1a2a4a; border:1px solid #cbd5e1; padding:10px 14px; border-radius:6px; font-weight:700; font-size:.9rem; cursor:pointer; margin:16px 4px 6px 0; }
+.reset-btn:hover { background:#e2e8f0; }
+.score { display:inline-block; padding:8px 16px; margin-left:6px; font-weight:800; font-size:1rem; border-radius:6px; background:#f1f5f9; color:#1a2a4a; min-width:140px; text-align:center; vertical-align:middle; }
+.score.good { background:#dcfce7; color:#14532d; }
+.score.mid { background:#fef9c3; color:#713f12; }
+.score.low { background:#fee2e2; color:#7f1d1d; }
+@media print {
+  body { background:#fff !important; padding:0 !important; }
+  main { box-shadow:none !important; border:none !important; }
+  .container { max-width:100% !important; }
+  .check-btn, .reset-btn, .score, .submit-btn, .name-bar, .print-btn, .reveal-btn,
+  #mode-practice, #mode-graded, #mode-badge, .digitally-fillable-note,
+  .back-to-unit, #submit-block, #locked-msg, #prior-attempt-banner,
+  .correction-label, .instructions, footer, .ak, .submit-note, .mode-toolbar, .save-toolbar { display:none !important; }
+  input.ans { border:none !important; border-bottom:1.5px solid #000 !important; background:transparent !important; border-radius:0 !important; color:#000 !important; min-width:100px !important; }
+  h1 { font-size:1.4rem !important; }
+  .tagline { display:none; }
+  header { text-align:left !important; margin-bottom:14px !important; }
+  ol.qlist > li { page-break-inside:avoid; }
+}
+
+.name-bar { background:#f0f9ff; border:1.5px solid #93c5fd; border-radius:8px; padding:10px 14px; margin:10px 0 16px; display:none; gap:12px; flex-wrap:wrap; align-items:center; font-size:.95rem; }
+.name-bar label { font-weight:800; color:#1e40af; }
+.name-bar input { flex:1; min-width:180px; padding:6px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:inherit; font-size:.95rem; }
+.submit-btn { display:inline-block; background:#059669; color:#fff; border:1px solid #047857; padding:10px 18px; border-radius:6px; font-weight:800; font-size:.95rem; cursor:pointer; margin:16px 8px 6px 0; text-decoration:none; }
+.submit-btn:hover { background:#047857; color:#fff; }
+.submit-note { display:block; font-size:.85rem; color:#64748b; margin:6px 0 0; }
+
+/* Better rendering for Greek math symbols (π, Σ, etc.) — otherwise Segoe UI renders π like a wavy n */
+@font-face {
+  font-family: 'GreekMath';
+  src: local('Cambria Math'), local('STIX Two Math'), local('Latin Modern Math'), local('Palatino Linotype'), local('Palatino'), local('Georgia'), local('Times New Roman'), local('serif');
+  unicode-range: U+03B1-03C9, U+03D1-03D6, U+03F1, U+03F5;
+}
+body, input, button, textarea, select { font-family: 'GreekMath', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important; }
+
+</style><style>
+.qvis,.wsvis{display:block;margin:6px 0 10px;max-width:440px;width:100%;height:auto;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px}
+.qlist .wsvis{max-width:460px !important}
+.ak ol{margin:4px 0 0 20px;line-height:1.6}.ak ol li{margin-bottom:6px}
+.mode-toolbar button{padding:6px 14px;border-radius:6px;font-weight:800;font-size:.85rem;cursor:pointer;border:1.5px solid #cbd5e1;background:#f1f5f9;color:#64748b}
+.mode-toolbar button.on-p{border-color:#16a34a;background:#dcfce7;color:#14532d}
+.mode-toolbar button.on-g{border-color:#dc2626;background:#fee2e2;color:#7f1d1d}
+#mode-badge{display:inline-block;margin-left:6px;padding:4px 12px;border-radius:999px;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.name-bar.show{display:flex}
+.fix{display:inline-block;margin-left:8px;padding:3px 8px;background:#fef3c7;border:1px solid #b8860b;border-radius:6px;font-size:.85rem;font-weight:800;color:#78350f}
+.note{margin:10px 0;padding:10px 14px;border-radius:6px;font-size:.93rem;font-weight:700}
+.note.lock{background:#fef3c7;border-left:5px solid #b8860b;color:#78350f}
+.note.prior{background:#fee2e2;border-left:5px solid #dc2626;color:#7f1d1d}
+</style>
+</head><body>
+
+<div class="container">
+<header>
+  <div class="eyebrow">Grade 4 · Topic 4 · Unit Test</div>
+  <h1>🟦 Multiply by 2-Digit Numbers Unit Test</h1>
+  <p class="tagline">Four partial products, and estimating to check.</p>
+  <div class="mode-toolbar" style="margin-top:10px; display:flex; gap:8px; justify-content:center; align-items:center; flex-wrap:wrap;">
+    <span style="font-size:.85rem; color:#64748b; font-weight:700;">Mode:</span>
+    <button id="mode-practice" type="button" onclick="setMode('practice')">📖 Practice</button>
+    <button id="mode-graded" type="button" onclick="setMode('graded')">📝 Graded</button>
+    <span id="mode-badge"></span>
+    <button type="button" onclick="window.print()" class="print-btn" style="margin-left:12px; border-color:#0369a1; background:#e0f2fe; color:#0c4a6e;">🖨 Print</button>
+  </div>
+</header>
+<a href="msos-math-4.html#unit=t04-multiply-2digit" class="back-to-unit">← Back to Unit</a>
+<main>
+<h2>Unit Test — <span id="qcount">20</span> Problems</h2>
+<div class="instructions" id="instructions">Practice unit test: answer all <span class="qcount2">20</span> problems, then click <strong>Check Answers</strong>. Green is right, red needs another look. Use <strong>Show / Hide Answer Key</strong> to see how each one is solved. Your answers are saved in this browser.</div>
+<div class="name-bar">
+  <label for="student-name">Your name:</label><input type="text" id="student-name" placeholder="First Last">
+  <label for="student-class" style="margin-left:6px;">Class:</label><input type="text" id="student-class" placeholder="e.g. 5A" style="max-width:120px;">
+</div>
+<ol class="qlist" id="qlist"></ol>
+<div style="margin:14px 0 4px;"><button class="check-btn" id="check-btn" onclick="checkAll()">✓ Check Answers</button><button class="reset-btn" id="reset-btn" onclick="resetAll()">↺ Clear</button><span class="score" id="score">—</span></div>
+<button id="reveal-ak" class="reveal-btn" onclick="toggle('ak')">Show / Hide Answer Key</button>
+<div id="ak" class="ak"><h4>Answer Key</h4><ol id="ak-list"></ol></div>
+</main>
+<footer>Mary, Star of the Sea School · Math 4 · Multiply by 2-Digit Numbers · Dr. Park</footer>
+</div>
+<script>
+var PRACTICE = [{"q": "70 × 20 = <input class=\"ans\" data-a=\"1400\" size=\"6\">", "key": "<strong>1,400.</strong> 7 × 2 = 14, then attach two zeros."}, {"q": "89 × 61 = <input class=\"ans\" data-a=\"5429\" size=\"6\"><svg class=\"wsvis\" viewBox=\"0 0 520 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:520px\" role=\"img\" aria-label=\"Add the four partial products\"><text x=\"260.0\" y=\"18\" font-size=\"13\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">Add the four partial products</text><text x=\"190.0\" y=\"44\" font-size=\"15\" font-weight=\"800\" fill=\"#1e40af\" text-anchor=\"middle\">80</text><text x=\"390.0\" y=\"44\" font-size=\"15\" font-weight=\"800\" fill=\"#1e40af\" text-anchor=\"middle\">9</text><text x=\"70\" y=\"94\" font-size=\"15\" font-weight=\"800\" fill=\"#b45309\" text-anchor=\"end\">60</text><rect x=\"90.0\" y=\"54\" width=\"200.0\" height=\"66\" fill=\"#dbeafe\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"190.0\" y=\"93\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">4,800</text><rect x=\"290.0\" y=\"54\" width=\"200.0\" height=\"66\" fill=\"#dcfce7\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"390.0\" y=\"93\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">540</text><text x=\"70\" y=\"164\" font-size=\"15\" font-weight=\"800\" fill=\"#b45309\" text-anchor=\"end\">1</text><rect x=\"90.0\" y=\"124\" width=\"200.0\" height=\"66\" fill=\"#fef3c7\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"190.0\" y=\"163\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">80</text><rect x=\"290.0\" y=\"124\" width=\"200.0\" height=\"66\" fill=\"#fce7f3\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"390.0\" y=\"163\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">9</text></svg>", "key": "<strong>5,429.</strong> 80 × 60 = 4,800; 80 × 1 = 80; 9 × 60 = 540; 9 × 1 = 9. Total 5,429."}, {"q": "46 × 85 = <input class=\"ans\" data-a=\"3910\" size=\"6\">", "key": "<strong>3,910.</strong> 40 × 80 = 3,200; 40 × 5 = 200; 6 × 80 = 480; 6 × 5 = 30. Total 3,910."}, {"q": "Estimate 65 × 25 by rounding each factor to the nearest ten: <input class=\"ans\" data-a=\"1200\" size=\"6\">", "key": "<strong>1,200.</strong> 65 → 60, 25 → 20; 60 × 20 = 1,200. (Exact: 1,625.)"}, {"q": "80 × 40 = <input class=\"ans\" data-a=\"3200\" size=\"6\">", "key": "<strong>3,200.</strong> 8 × 4 = 32, then attach two zeros."}, {"q": "70 × 28 = <input class=\"ans\" data-a=\"1960\" size=\"6\">", "key": "<strong>1,960.</strong> 70 × 20 = 1,400; 70 × 8 = 560; 0 × 20 = 0; 0 × 8 = 0. Total 1,960."}, {"q": "26 × 14 = <input class=\"ans\" data-a=\"364\" size=\"5\">", "key": "<strong>364.</strong> 20 × 10 = 200; 20 × 4 = 80; 6 × 10 = 60; 6 × 4 = 24. Total 364."}, {"q": "Estimate 49 × 46 by rounding each factor to the nearest ten: <input class=\"ans\" data-a=\"2500\" size=\"6\">", "key": "<strong>2,500.</strong> 49 → 50, 46 → 50; 50 × 50 = 2,500. (Exact: 2,254.)"}, {"q": "90 × 60 = <input class=\"ans\" data-a=\"5400\" size=\"6\">", "key": "<strong>5,400.</strong> 9 × 6 = 54, then attach two zeros."}, {"q": "84 × 96 = <input class=\"ans\" data-a=\"8064\" size=\"6\">", "key": "<strong>8,064.</strong> 80 × 90 = 7,200; 80 × 6 = 480; 4 × 90 = 360; 4 × 6 = 24. Total 8,064."}, {"q": "36 × 90 = <input class=\"ans\" data-a=\"3240\" size=\"6\">", "key": "<strong>3,240.</strong> 30 × 90 = 2,700; 30 × 0 = 0; 6 × 90 = 540; 6 × 0 = 0. Total 3,240."}, {"q": "There are 45 rows with 24 chairs in each row. How many chairs in all? <input class=\"ans\" data-a=\"1080\" size=\"6\">", "key": "<strong>1,080.</strong> 45 × 24 = 1,080."}, {"q": "70 × 90 = <input class=\"ans\" data-a=\"6300\" size=\"6\">", "key": "<strong>6,300.</strong> 7 × 9 = 63, then attach two zeros."}, {"q": "87 × 70 = <input class=\"ans\" data-a=\"6090\" size=\"6\"><svg class=\"wsvis\" viewBox=\"0 0 520 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:520px\" role=\"img\" aria-label=\"Add the four partial products\"><text x=\"260.0\" y=\"18\" font-size=\"13\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">Add the four partial products</text><text x=\"190.0\" y=\"44\" font-size=\"15\" font-weight=\"800\" fill=\"#1e40af\" text-anchor=\"middle\">80</text><text x=\"390.0\" y=\"44\" font-size=\"15\" font-weight=\"800\" fill=\"#1e40af\" text-anchor=\"middle\">7</text><text x=\"70\" y=\"94\" font-size=\"15\" font-weight=\"800\" fill=\"#b45309\" text-anchor=\"end\">70</text><rect x=\"90.0\" y=\"54\" width=\"200.0\" height=\"66\" fill=\"#dbeafe\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"190.0\" y=\"93\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">5,600</text><rect x=\"290.0\" y=\"54\" width=\"200.0\" height=\"66\" fill=\"#dcfce7\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"390.0\" y=\"93\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">490</text></svg>", "key": "<strong>6,090.</strong> 80 × 70 = 5,600; 80 × 0 = 0; 7 × 70 = 490; 7 × 0 = 0. Total 6,090."}, {"q": "50 × 91 = <input class=\"ans\" data-a=\"4550\" size=\"6\">", "key": "<strong>4,550.</strong> 50 × 90 = 4,500; 50 × 1 = 50; 0 × 90 = 0; 0 × 1 = 0. Total 4,550."}, {"q": "There are 36 boxes with 31 pencils in each box. How many pencils in all? <input class=\"ans\" data-a=\"1116\" size=\"6\">", "key": "<strong>1,116.</strong> 36 × 31 = 1,116."}, {"q": "60 × 90 = <input class=\"ans\" data-a=\"5400\" size=\"6\">", "key": "<strong>5,400.</strong> 6 × 9 = 54, then attach two zeros."}, {"q": "48 × 21 = <input class=\"ans\" data-a=\"1008\" size=\"6\">", "key": "<strong>1,008.</strong> 40 × 20 = 800; 40 × 1 = 40; 8 × 20 = 160; 8 × 1 = 8. Total 1,008."}, {"q": "78 × 58 = <input class=\"ans\" data-a=\"4524\" size=\"6\">", "key": "<strong>4,524.</strong> 70 × 50 = 3,500; 70 × 8 = 560; 8 × 50 = 400; 8 × 8 = 64. Total 4,524."}, {"q": "Estimate 35 × 58 by rounding each factor to the nearest ten: <input class=\"ans\" data-a=\"2400\" size=\"6\">", "key": "<strong>2,400.</strong> 35 → 40, 58 → 60; 40 × 60 = 2,400. (Exact: 2,030.)"}];
+var POOL = [[{"q": "60 × 30 = <input class=\"ans\" data-a=\"1800\" size=\"6\">", "key": "<strong>1,800.</strong> 6 × 3 = 18, then attach two zeros."}, {"q": "30 × 60 = <input class=\"ans\" data-a=\"1800\" size=\"6\">", "key": "<strong>1,800.</strong> 3 × 6 = 18, then attach two zeros."}, {"q": "40 × 50 = <input class=\"ans\" data-a=\"2000\" size=\"6\">", "key": "<strong>2,000.</strong> 4 × 5 = 20, then attach two zeros."}], [{"q": "95 × 20 = <input class=\"ans\" data-a=\"1900\" size=\"6\"><svg class=\"wsvis\" viewBox=\"0 0 520 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:520px\" role=\"img\" aria-label=\"Add the four partial products\"><text x=\"260.0\" y=\"18\" font-size=\"13\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">Add the four partial products</text><text x=\"190.0\" y=\"44\" font-size=\"15\" font-weight=\"800\" fill=\"#1e40af\" text-anchor=\"middle\">90</text><text x=\"390.0\" y=\"44\" font-size=\"15\" font-weight=\"800\" fill=\"#1e40af\" text-anchor=\"middle\">5</text><text x=\"70\" y=\"94\" font-size=\"15\" font-weight=\"800\" fill=\"#b45309\" text-anchor=\"end\">20</text><rect x=\"90.0\" y=\"54\" width=\"200.0\" height=\"66\" fill=\"#dbeafe\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"190.0\" y=\"93\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">1,800</text><rect x=\"290.0\" y=\"54\" width=\"200.0\" height=\"66\" fill=\"#dcfce7\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"390.0\" y=\"93\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">100</text></svg>", "key": "<strong>1,900.</strong> 90 × 20 = 1,800; 90 × 0 = 0; 5 × 20 = 100; 5 × 0 = 0. Total 1,900."}, {"q": "51 × 83 = <input class=\"ans\" data-a=\"4233\" size=\"6\"><svg class=\"wsvis\" viewBox=\"0 0 520 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:520px\" role=\"img\" aria-label=\"Add the four partial products\"><text x=\"260.0\" y=\"18\" font-size=\"13\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">Add the four partial products</text><text x=\"190.0\" y=\"44\" font-size=\"15\" font-weight=\"800\" fill=\"#1e40af\" text-anchor=\"middle\">50</text><text x=\"390.0\" y=\"44\" font-size=\"15\" font-weight=\"800\" fill=\"#1e40af\" text-anchor=\"middle\">1</text><text x=\"70\" y=\"94\" font-size=\"15\" font-weight=\"800\" fill=\"#b45309\" text-anchor=\"end\">80</text><rect x=\"90.0\" y=\"54\" width=\"200.0\" height=\"66\" fill=\"#dbeafe\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"190.0\" y=\"93\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">4,000</text><rect x=\"290.0\" y=\"54\" width=\"200.0\" height=\"66\" fill=\"#dcfce7\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"390.0\" y=\"93\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">80</text><text x=\"70\" y=\"164\" font-size=\"15\" font-weight=\"800\" fill=\"#b45309\" text-anchor=\"end\">3</text><rect x=\"90.0\" y=\"124\" width=\"200.0\" height=\"66\" fill=\"#fef3c7\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"190.0\" y=\"163\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">150</text><rect x=\"290.0\" y=\"124\" width=\"200.0\" height=\"66\" fill=\"#fce7f3\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"390.0\" y=\"163\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">3</text></svg>", "key": "<strong>4,233.</strong> 50 × 80 = 4,000; 50 × 3 = 150; 1 × 80 = 80; 1 × 3 = 3. Total 4,233."}, {"q": "84 × 21 = <input class=\"ans\" data-a=\"1764\" size=\"6\"><svg class=\"wsvis\" viewBox=\"0 0 520 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:520px\" role=\"img\" aria-label=\"Add the four partial products\"><text x=\"260.0\" y=\"18\" font-size=\"13\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">Add the four partial products</text><text x=\"190.0\" y=\"44\" font-size=\"15\" font-weight=\"800\" fill=\"#1e40af\" text-anchor=\"middle\">80</text><text x=\"390.0\" y=\"44\" font-size=\"15\" font-weight=\"800\" fill=\"#1e40af\" text-anchor=\"middle\">4</text><text x=\"70\" y=\"94\" font-size=\"15\" font-weight=\"800\" fill=\"#b45309\" text-anchor=\"end\">20</text><rect x=\"90.0\" y=\"54\" width=\"200.0\" height=\"66\" fill=\"#dbeafe\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"190.0\" y=\"93\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">1,600</text><rect x=\"290.0\" y=\"54\" width=\"200.0\" height=\"66\" fill=\"#dcfce7\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"390.0\" y=\"93\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">80</text><text x=\"70\" y=\"164\" font-size=\"15\" font-weight=\"800\" fill=\"#b45309\" text-anchor=\"end\">1</text><rect x=\"90.0\" y=\"124\" width=\"200.0\" height=\"66\" fill=\"#fef3c7\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"190.0\" y=\"163\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">80</text><rect x=\"290.0\" y=\"124\" width=\"200.0\" height=\"66\" fill=\"#fce7f3\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"390.0\" y=\"163\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">4</text></svg>", "key": "<strong>1,764.</strong> 80 × 20 = 1,600; 80 × 1 = 80; 4 × 20 = 80; 4 × 1 = 4. Total 1,764."}], [{"q": "60 × 52 = <input class=\"ans\" data-a=\"3120\" size=\"6\">", "key": "<strong>3,120.</strong> 60 × 50 = 3,000; 60 × 2 = 120; 0 × 50 = 0; 0 × 2 = 0. Total 3,120."}, {"q": "12 × 54 = <input class=\"ans\" data-a=\"648\" size=\"5\">", "key": "<strong>648.</strong> 10 × 50 = 500; 10 × 4 = 40; 2 × 50 = 100; 2 × 4 = 8. Total 648."}, {"q": "76 × 52 = <input class=\"ans\" data-a=\"3952\" size=\"6\">", "key": "<strong>3,952.</strong> 70 × 50 = 3,500; 70 × 2 = 140; 6 × 50 = 300; 6 × 2 = 12. Total 3,952."}], [{"q": "Estimate 47 × 21 by rounding each factor to the nearest ten: <input class=\"ans\" data-a=\"1000\" size=\"6\">", "key": "<strong>1,000.</strong> 47 → 50, 21 → 20; 50 × 20 = 1,000. (Exact: 987.)"}, {"q": "Estimate 23 × 22 by rounding each factor to the nearest ten: <input class=\"ans\" data-a=\"400\" size=\"5\">", "key": "<strong>400.</strong> 23 → 20, 22 → 20; 20 × 20 = 400. (Exact: 506.)"}, {"q": "Estimate 54 × 25 by rounding each factor to the nearest ten: <input class=\"ans\" data-a=\"1000\" size=\"6\">", "key": "<strong>1,000.</strong> 54 → 50, 25 → 20; 50 × 20 = 1,000. (Exact: 1,350.)"}], [{"q": "90 × 70 = <input class=\"ans\" data-a=\"6300\" size=\"6\">", "key": "<strong>6,300.</strong> 9 × 7 = 63, then attach two zeros."}, {"q": "80 × 20 = <input class=\"ans\" data-a=\"1600\" size=\"6\">", "key": "<strong>1,600.</strong> 8 × 2 = 16, then attach two zeros."}, {"q": "40 × 30 = <input class=\"ans\" data-a=\"1200\" size=\"6\">", "key": "<strong>1,200.</strong> 4 × 3 = 12, then attach two zeros."}], [{"q": "61 × 80 = <input class=\"ans\" data-a=\"4880\" size=\"6\">", "key": "<strong>4,880.</strong> 60 × 80 = 4,800; 60 × 0 = 0; 1 × 80 = 80; 1 × 0 = 0. Total 4,880."}, {"q": "49 × 32 = <input class=\"ans\" data-a=\"1568\" size=\"6\">", "key": "<strong>1,568.</strong> 40 × 30 = 1,200; 40 × 2 = 80; 9 × 30 = 270; 9 × 2 = 18. Total 1,568."}, {"q": "97 × 13 = <input class=\"ans\" data-a=\"1261\" size=\"6\">", "key": "<strong>1,261.</strong> 90 × 10 = 900; 90 × 3 = 270; 7 × 10 = 70; 7 × 3 = 21. Total 1,261."}], [{"q": "79 × 81 = <input class=\"ans\" data-a=\"6399\" size=\"6\">", "key": "<strong>6,399.</strong> 70 × 80 = 5,600; 70 × 1 = 70; 9 × 80 = 720; 9 × 1 = 9. Total 6,399."}, {"q": "15 × 67 = <input class=\"ans\" data-a=\"1005\" size=\"6\">", "key": "<strong>1,005.</strong> 10 × 60 = 600; 10 × 7 = 70; 5 × 60 = 300; 5 × 7 = 35. Total 1,005."}, {"q": "87 × 42 = <input class=\"ans\" data-a=\"3654\" size=\"6\">", "key": "<strong>3,654.</strong> 80 × 40 = 3,200; 80 × 2 = 160; 7 × 40 = 280; 7 × 2 = 14. Total 3,654."}], [{"q": "Estimate 79 × 90 by rounding each factor to the nearest ten: <input class=\"ans\" data-a=\"7200\" size=\"6\">", "key": "<strong>7,200.</strong> 79 → 80, 90 → 90; 80 × 90 = 7,200. (Exact: 7,110.)"}, {"q": "Estimate 69 × 23 by rounding each factor to the nearest ten: <input class=\"ans\" data-a=\"1400\" size=\"6\">", "key": "<strong>1,400.</strong> 69 → 70, 23 → 20; 70 × 20 = 1,400. (Exact: 1,587.)"}, {"q": "Estimate 28 × 79 by rounding each factor to the nearest ten: <input class=\"ans\" data-a=\"2400\" size=\"6\">", "key": "<strong>2,400.</strong> 28 → 30, 79 → 80; 30 × 80 = 2,400. (Exact: 2,212.)"}], [{"q": "90 × 20 = <input class=\"ans\" data-a=\"1800\" size=\"6\">", "key": "<strong>1,800.</strong> 9 × 2 = 18, then attach two zeros."}, {"q": "80 × 50 = <input class=\"ans\" data-a=\"4000\" size=\"6\">", "key": "<strong>4,000.</strong> 8 × 5 = 40, then attach two zeros."}, {"q": "40 × 90 = <input class=\"ans\" data-a=\"3600\" size=\"6\">", "key": "<strong>3,600.</strong> 4 × 9 = 36, then attach two zeros."}], [{"q": "72 × 22 = <input class=\"ans\" data-a=\"1584\" size=\"6\">", "key": "<strong>1,584.</strong> 70 × 20 = 1,400; 70 × 2 = 140; 2 × 20 = 40; 2 × 2 = 4. Total 1,584."}, {"q": "78 × 57 = <input class=\"ans\" data-a=\"4446\" size=\"6\">", "key": "<strong>4,446.</strong> 70 × 50 = 3,500; 70 × 7 = 490; 8 × 50 = 400; 8 × 7 = 56. Total 4,446."}, {"q": "22 × 26 = <input class=\"ans\" data-a=\"572\" size=\"5\">", "key": "<strong>572.</strong> 20 × 20 = 400; 20 × 6 = 120; 2 × 20 = 40; 2 × 6 = 12. Total 572."}], [{"q": "39 × 31 = <input class=\"ans\" data-a=\"1209\" size=\"6\">", "key": "<strong>1,209.</strong> 30 × 30 = 900; 30 × 1 = 30; 9 × 30 = 270; 9 × 1 = 9. Total 1,209."}, {"q": "89 × 19 = <input class=\"ans\" data-a=\"1691\" size=\"6\">", "key": "<strong>1,691.</strong> 80 × 10 = 800; 80 × 9 = 720; 9 × 10 = 90; 9 × 9 = 81. Total 1,691."}, {"q": "89 × 88 = <input class=\"ans\" data-a=\"7832\" size=\"6\">", "key": "<strong>7,832.</strong> 80 × 80 = 6,400; 80 × 8 = 640; 9 × 80 = 720; 9 × 8 = 72. Total 7,832."}], [{"q": "There are 33 days with 24 minutes of reading each day. How many minutes in all? <input class=\"ans\" data-a=\"792\" size=\"5\">", "key": "<strong>792.</strong> 33 × 24 = 792."}, {"q": "There are 25 boxes with 23 pencils in each box. How many pencils in all? <input class=\"ans\" data-a=\"575\" size=\"5\">", "key": "<strong>575.</strong> 25 × 23 = 575."}, {"q": "There are 47 days with 33 minutes of reading each day. How many minutes in all? <input class=\"ans\" data-a=\"1551\" size=\"6\">", "key": "<strong>1,551.</strong> 47 × 33 = 1,551."}], [{"q": "90 × 90 = <input class=\"ans\" data-a=\"8100\" size=\"6\">", "key": "<strong>8,100.</strong> 9 × 9 = 81, then attach two zeros."}, {"q": "20 × 40 = <input class=\"ans\" data-a=\"800\" size=\"5\">", "key": "<strong>800.</strong> 2 × 4 = 8, then attach two zeros."}, {"q": "70 × 80 = <input class=\"ans\" data-a=\"5600\" size=\"6\">", "key": "<strong>5,600.</strong> 7 × 8 = 56, then attach two zeros."}], [{"q": "68 × 86 = <input class=\"ans\" data-a=\"5848\" size=\"6\"><svg class=\"wsvis\" viewBox=\"0 0 520 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:520px\" role=\"img\" aria-label=\"Add the four partial products\"><text x=\"260.0\" y=\"18\" font-size=\"13\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">Add the four partial products</text><text x=\"190.0\" y=\"44\" font-size=\"15\" font-weight=\"800\" fill=\"#1e40af\" text-anchor=\"middle\">60</text><text x=\"390.0\" y=\"44\" font-size=\"15\" font-weight=\"800\" fill=\"#1e40af\" text-anchor=\"middle\">8</text><text x=\"70\" y=\"94\" font-size=\"15\" font-weight=\"800\" fill=\"#b45309\" text-anchor=\"end\">80</text><rect x=\"90.0\" y=\"54\" width=\"200.0\" height=\"66\" fill=\"#dbeafe\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"190.0\" y=\"93\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">4,800</text><rect x=\"290.0\" y=\"54\" width=\"200.0\" height=\"66\" fill=\"#dcfce7\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"390.0\" y=\"93\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">640</text><text x=\"70\" y=\"164\" font-size=\"15\" font-weight=\"800\" fill=\"#b45309\" text-anchor=\"end\">6</text><rect x=\"90.0\" y=\"124\" width=\"200.0\" height=\"66\" fill=\"#fef3c7\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"190.0\" y=\"163\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">360</text><rect x=\"290.0\" y=\"124\" width=\"200.0\" height=\"66\" fill=\"#fce7f3\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"390.0\" y=\"163\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">48</text></svg>", "key": "<strong>5,848.</strong> 60 × 80 = 4,800; 60 × 6 = 360; 8 × 80 = 640; 8 × 6 = 48. Total 5,848."}, {"q": "17 × 95 = <input class=\"ans\" data-a=\"1615\" size=\"6\"><svg class=\"wsvis\" viewBox=\"0 0 520 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:520px\" role=\"img\" aria-label=\"Add the four partial products\"><text x=\"260.0\" y=\"18\" font-size=\"13\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">Add the four partial products</text><text x=\"190.0\" y=\"44\" font-size=\"15\" font-weight=\"800\" fill=\"#1e40af\" text-anchor=\"middle\">10</text><text x=\"390.0\" y=\"44\" font-size=\"15\" font-weight=\"800\" fill=\"#1e40af\" text-anchor=\"middle\">7</text><text x=\"70\" y=\"94\" font-size=\"15\" font-weight=\"800\" fill=\"#b45309\" text-anchor=\"end\">90</text><rect x=\"90.0\" y=\"54\" width=\"200.0\" height=\"66\" fill=\"#dbeafe\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"190.0\" y=\"93\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">900</text><rect x=\"290.0\" y=\"54\" width=\"200.0\" height=\"66\" fill=\"#dcfce7\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"390.0\" y=\"93\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">630</text><text x=\"70\" y=\"164\" font-size=\"15\" font-weight=\"800\" fill=\"#b45309\" text-anchor=\"end\">5</text><rect x=\"90.0\" y=\"124\" width=\"200.0\" height=\"66\" fill=\"#fef3c7\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"190.0\" y=\"163\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">50</text><rect x=\"290.0\" y=\"124\" width=\"200.0\" height=\"66\" fill=\"#fce7f3\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"390.0\" y=\"163\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">35</text></svg>", "key": "<strong>1,615.</strong> 10 × 90 = 900; 10 × 5 = 50; 7 × 90 = 630; 7 × 5 = 35. Total 1,615."}, {"q": "51 × 67 = <input class=\"ans\" data-a=\"3417\" size=\"6\"><svg class=\"wsvis\" viewBox=\"0 0 520 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:520px\" role=\"img\" aria-label=\"Add the four partial products\"><text x=\"260.0\" y=\"18\" font-size=\"13\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">Add the four partial products</text><text x=\"190.0\" y=\"44\" font-size=\"15\" font-weight=\"800\" fill=\"#1e40af\" text-anchor=\"middle\">50</text><text x=\"390.0\" y=\"44\" font-size=\"15\" font-weight=\"800\" fill=\"#1e40af\" text-anchor=\"middle\">1</text><text x=\"70\" y=\"94\" font-size=\"15\" font-weight=\"800\" fill=\"#b45309\" text-anchor=\"end\">60</text><rect x=\"90.0\" y=\"54\" width=\"200.0\" height=\"66\" fill=\"#dbeafe\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"190.0\" y=\"93\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">3,000</text><rect x=\"290.0\" y=\"54\" width=\"200.0\" height=\"66\" fill=\"#dcfce7\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"390.0\" y=\"93\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">60</text><text x=\"70\" y=\"164\" font-size=\"15\" font-weight=\"800\" fill=\"#b45309\" text-anchor=\"end\">7</text><rect x=\"90.0\" y=\"124\" width=\"200.0\" height=\"66\" fill=\"#fef3c7\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"190.0\" y=\"163\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">350</text><rect x=\"290.0\" y=\"124\" width=\"200.0\" height=\"66\" fill=\"#fce7f3\" stroke=\"#1a2a4a\" stroke-width=\"1.5\"/><text x=\"390.0\" y=\"163\" font-size=\"15\" font-weight=\"800\" fill=\"#1a2a4a\" text-anchor=\"middle\">7</text></svg>", "key": "<strong>3,417.</strong> 50 × 60 = 3,000; 50 × 7 = 350; 1 × 60 = 60; 1 × 7 = 7. Total 3,417."}], [{"q": "79 × 77 = <input class=\"ans\" data-a=\"6083\" size=\"6\">", "key": "<strong>6,083.</strong> 70 × 70 = 4,900; 70 × 7 = 490; 9 × 70 = 630; 9 × 7 = 63. Total 6,083."}, {"q": "88 × 28 = <input class=\"ans\" data-a=\"2464\" size=\"6\">", "key": "<strong>2,464.</strong> 80 × 20 = 1,600; 80 × 8 = 640; 8 × 20 = 160; 8 × 8 = 64. Total 2,464."}, {"q": "42 × 48 = <input class=\"ans\" data-a=\"2016\" size=\"6\">", "key": "<strong>2,016.</strong> 40 × 40 = 1,600; 40 × 8 = 320; 2 × 40 = 80; 2 × 8 = 16. Total 2,016."}], [{"q": "There are 25 boxes with 16 pencils in each box. How many pencils in all? <input class=\"ans\" data-a=\"400\" size=\"5\">", "key": "<strong>400.</strong> 25 × 16 = 400."}, {"q": "There are 26 rows with 33 chairs in each row. How many chairs in all? <input class=\"ans\" data-a=\"858\" size=\"5\">", "key": "<strong>858.</strong> 26 × 33 = 858."}, {"q": "There are 44 boxes with 35 pencils in each box. How many pencils in all? <input class=\"ans\" data-a=\"1540\" size=\"6\">", "key": "<strong>1,540.</strong> 44 × 35 = 1,540."}], [{"q": "50 × 80 = <input class=\"ans\" data-a=\"4000\" size=\"6\">", "key": "<strong>4,000.</strong> 5 × 8 = 40, then attach two zeros."}, {"q": "30 × 20 = <input class=\"ans\" data-a=\"600\" size=\"5\">", "key": "<strong>600.</strong> 3 × 2 = 6, then attach two zeros."}, {"q": "40 × 80 = <input class=\"ans\" data-a=\"3200\" size=\"6\">", "key": "<strong>3,200.</strong> 4 × 8 = 32, then attach two zeros."}], [{"q": "43 × 82 = <input class=\"ans\" data-a=\"3526\" size=\"6\">", "key": "<strong>3,526.</strong> 40 × 80 = 3,200; 40 × 2 = 80; 3 × 80 = 240; 3 × 2 = 6. Total 3,526."}, {"q": "90 × 68 = <input class=\"ans\" data-a=\"6120\" size=\"6\">", "key": "<strong>6,120.</strong> 90 × 60 = 5,400; 90 × 8 = 720; 0 × 60 = 0; 0 × 8 = 0. Total 6,120."}, {"q": "86 × 87 = <input class=\"ans\" data-a=\"7482\" size=\"6\">", "key": "<strong>7,482.</strong> 80 × 80 = 6,400; 80 × 7 = 560; 6 × 80 = 480; 6 × 7 = 42. Total 7,482."}], [{"q": "44 × 33 = <input class=\"ans\" data-a=\"1452\" size=\"6\">", "key": "<strong>1,452.</strong> 40 × 30 = 1,200; 40 × 3 = 120; 4 × 30 = 120; 4 × 3 = 12. Total 1,452."}, {"q": "98 × 17 = <input class=\"ans\" data-a=\"1666\" size=\"6\">", "key": "<strong>1,666.</strong> 90 × 10 = 900; 90 × 7 = 630; 8 × 10 = 80; 8 × 7 = 56. Total 1,666."}, {"q": "70 × 48 = <input class=\"ans\" data-a=\"3360\" size=\"6\">", "key": "<strong>3,360.</strong> 70 × 40 = 2,800; 70 × 8 = 560; 0 × 40 = 0; 0 × 8 = 0. Total 3,360."}], [{"q": "Estimate 33 × 21 by rounding each factor to the nearest ten: <input class=\"ans\" data-a=\"600\" size=\"5\">", "key": "<strong>600.</strong> 33 → 30, 21 → 20; 30 × 20 = 600. (Exact: 693.)"}, {"q": "Estimate 64 × 55 by rounding each factor to the nearest ten: <input class=\"ans\" data-a=\"3600\" size=\"6\">", "key": "<strong>3,600.</strong> 64 → 60, 55 → 60; 60 × 60 = 3,600. (Exact: 3,520.)"}, {"q": "Estimate 74 × 87 by rounding each factor to the nearest ten: <input class=\"ans\" data-a=\"6300\" size=\"6\">", "key": "<strong>6,300.</strong> 74 → 70, 87 → 90; 70 × 90 = 6,300. (Exact: 6,438.)"}]];
+var GRADED_TEXT = "Graded unit test: your teacher’s version, with different problems from Practice. Type your name and class, answer every problem, then click <strong>Check Answers</strong> once. Your answers lock and the score shows.";
+</script>
+<script>
+
+// Grades 4-5 answer checking: exact numbers, fractions in lowest terms (mixed or improper), text.
+function g45Parse(s){
+  s=String(s||'').trim().toLowerCase().replace(/[−–]/g,'-').replace(/\$/g,'').replace(/,/g,'').replace(/%$/,'');
+  var m=s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a;}
+  if(m){var w=+m[1],n=+m[2],d=+m[3];if(!d)return null;return {v:(w<0?-1:1)*(Math.abs(w)+n/d),frac:true,lowest:gcd(n,d)===1&&n<d};}
+  m=s.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+  if(m){var n2=+m[1],d2=+m[2];if(!d2)return null;return {v:n2/d2,frac:true,lowest:gcd(n2,d2)===1};}
+  s=s.replace(/\s+/g,'');
+  if(/^-?(\d+\.?\d*|\.\d+)$/.test(s))return {v:Number(s),frac:false,lowest:true};
+  return null;}
+function g45Text(s){return String(s||'').toLowerCase().replace(/[−–]/g,'-').replace(/\s+/g,'').replace(/,/g,'').replace(/\$/g,'');}
+function isCorrect(student, expected){
+  if(!expected)return null;
+  return String(expected).split('|').some(function(e){
+    var pe=g45Parse(e), ps=g45Parse(student);
+    if(pe&&ps){
+      if(Math.abs(pe.v-ps.v)>1e-9*Math.max(1,Math.abs(pe.v)))return false;
+      if(pe.frac&&!ps.frac)return false;
+      if(pe.frac)return ps.lowest;
+      return true;}
+    return g45Text(student)===g45Text(e);});
+}
+
+function graded(){return (new URLSearchParams(location.search).get('mode')||'').toLowerCase()==='graded';}
+function key(){return 'g45-'+location.pathname.split('/').pop();}
+function loadState(){try{return JSON.parse(localStorage.getItem(key()+'-graded')||'null');}catch(e){return null;}}
+function saveState(s){try{localStorage.setItem(key()+'-graded',JSON.stringify(s));}catch(e){}}
+function pickGraded(){
+  var st=loadState(); if(st&&Array.isArray(st.sel)&&st.sel.length===POOL.length&&st.sel.every(function(v,i){return v<POOL[i].length;}))return st;
+  st={sel:POOL.map(function(slot){return Math.floor(Math.random()*slot.length);})}; saveState(st); return st;}
+function render(items){
+  document.getElementById('qlist').innerHTML=items.map(function(it){return '<li>'+it.q+'</li>';}).join('');
+  document.getElementById('ak-list').innerHTML=items.map(function(it){return '<li>'+it.key+'</li>';}).join('');
+  var n=items.length; document.getElementById('qcount').textContent=n;
+  document.querySelectorAll('.qcount2').forEach(function(e){e.textContent=n;});}
+function practiceSave(){if(graded())return;var v=[].map.call(document.querySelectorAll('input.ans'),function(i){return i.value;});try{localStorage.setItem(key()+'-practice',JSON.stringify(v));}catch(e){}}
+function practiceLoad(){try{var v=JSON.parse(localStorage.getItem(key()+'-practice')||'null');if(v)document.querySelectorAll('input.ans').forEach(function(i,k){if(v[k]!=null)i.value=v[k];});}catch(e){}}
+function checkAll(){
+  var g=graded(),c=0,t=0;
+  document.querySelectorAll('.fix').forEach(function(n){n.remove();});
+  document.querySelectorAll('#qlist input.ans').forEach(function(i){
+    t++; var e=i.dataset.a; var s=i.value; var ok=s.trim()?isCorrect(s,e):false;
+    i.classList.toggle('correct',ok===true); i.classList.toggle('wrong',!ok&&(g||s.trim()!==''));
+    if(ok)c++;
+    if(g&&!ok){var f=document.createElement('span');f.className='fix';f.textContent='→ correct: '+String(e).split('|')[0];i.insertAdjacentElement('afterend',f);}
+  });
+  var p=t?Math.round(100*c/t):0, se=document.getElementById('score');
+  se.textContent=c+' / '+t+'  ('+p+'%)'; se.className='score '+(p>=90?'good':p>=70?'mid':'low');
+  if(g){
+    document.querySelectorAll('#qlist input.ans').forEach(function(i){i.readOnly=true;i.style.cursor='not-allowed';});
+    var b=document.getElementById('check-btn'); b.disabled=true; b.style.opacity='.55'; b.textContent='✓ Checked (locked)';
+    document.getElementById('reset-btn').style.display='none';
+    var st=loadState()||{};
+    if(!st.checkedAt){st.checkedAt=Date.now();st.answers=[].map.call(document.querySelectorAll('#qlist input.ans'),function(i){return i.value;});
+      st.name=document.getElementById('student-name').value;st.cls=document.getElementById('student-class').value;st.score=se.textContent;saveState(st);
+      document.getElementById('student-name').readOnly=true;document.getElementById('student-class').readOnly=true;}
+    if(!document.getElementById('lock-note')){var n=document.createElement('div');n.id='lock-note';n.className='note lock';
+      n.innerHTML='🔒 Your answers are locked. Show this screen to Dr. Park.';se.parentNode.insertAdjacentElement('afterend',n);}
+  }}
+function resetAll(){document.querySelectorAll('#qlist input.ans').forEach(function(i){i.value='';i.classList.remove('correct','wrong');});
+  document.querySelectorAll('.fix').forEach(function(n){n.remove();});var se=document.getElementById('score');se.textContent='—';se.className='score';practiceSave();}
+function setMode(m){var u=new URL(location.href);if(m==='graded')u.searchParams.set('mode','graded');else u.searchParams.delete('mode');location.href=u.toString();}
+function toggle(id){document.getElementById(id).classList.toggle('open');}
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList.contains('ans')){e.preventDefault();var a=[].slice.call(document.querySelectorAll('#qlist input.ans'));var i=a.indexOf(e.target);if(i>=0&&i<a.length-1)a[i+1].focus();else e.target.blur();}});
+document.addEventListener('DOMContentLoaded',function(){
+  var g=graded();
+  document.getElementById('mode-practice').className=g?'':'on-p';
+  document.getElementById('mode-graded').className=g?'on-g':'';
+  var badge=document.getElementById('mode-badge');
+  badge.textContent=g?'📝 Graded Mode':'📖 Practice Mode'; badge.style.background=g?'#fee2e2':'#dcfce7'; badge.style.color=g?'#7f1d1d':'#14532d';
+  if(g){
+    var st=pickGraded(); render(st.sel.map(function(v,i){return POOL[i][v];}));
+    document.querySelector('.name-bar').classList.add('show');
+    document.getElementById('reveal-ak').style.display='none';
+    document.getElementById('instructions').innerHTML=GRADED_TEXT;
+    if(st.checkedAt){
+      document.querySelectorAll('#qlist input.ans').forEach(function(i,k){if(st.answers&&st.answers[k]!=null)i.value=st.answers[k];});
+      document.getElementById('student-name').value=st.name||'';document.getElementById('student-class').value=st.cls||'';
+      var n=document.createElement('div');n.className='note prior';
+      n.innerHTML='⚠️ This was already checked on <strong>'+new Date(st.checkedAt).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'</strong>. Your answers and score are shown below. Graded mode can be taken only once.';
+      document.querySelector('main').insertBefore(n,document.querySelector('main').firstChild);
+      checkAll();
+    }
+  } else {
+    render(PRACTICE); practiceLoad();
+    document.getElementById('qlist').addEventListener('input',practiceSave);
+  }
+});
+</script>
+</body></html>

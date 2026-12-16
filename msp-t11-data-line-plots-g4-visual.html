@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Line Plot Builder — Grade 4 Visual Explorer</title>
+<style>
+:root { --navy:#1a2a4a; --gold:#b8860b; --green:#059669; --red:#dc2626; --purple:#7c3aed; --blue:#0369a1; --orange:#ea580c; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI', Tahoma, sans-serif; background:linear-gradient(135deg,#dbeafe 0%,#fef3c7 50%,#f5e6ff 100%); color:#1f2937; min-height:100vh; padding:20px 14px; line-height:1.55; }
+.container { max-width:1000px; margin:0 auto; }
+header { text-align:center; margin-bottom:20px; }
+.eyebrow { display:inline-block; background:var(--navy); color:#fff; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.14em; padding:5px 14px; border-radius:999px; margin-bottom:10px; }
+h1 { font-size:1.9rem; font-weight:900; color:var(--navy); margin-bottom:8px; }
+.tagline { color:#64748b; font-size:1rem; font-style:italic; }
+.back-link { display:inline-block; background:#FFD100; color:var(--navy); border:1.5px solid var(--gold); padding:9px 18px; border-radius:8px; text-decoration:none; font-weight:800; font-size:.9rem; margin-bottom:14px; }
+.back-link:hover { background:var(--gold); color:#fff; }
+.big-idea { background:linear-gradient(120deg,#fef3c7,#fef08a); border:2px solid var(--gold); border-radius:10px; padding:14px 18px; margin:16px 0; color:#78350f; }
+.card { background:#fff; border-radius:14px; padding:22px 26px; box-shadow:0 4px 14px rgba(0,0,0,0.08); margin:22px 0; border-top:5px solid var(--blue); }
+.card h2 { font-size:1.35rem; font-weight:900; color:var(--navy); margin-bottom:8px; }
+.problem-text { background:#f1f5f9; padding:12px 16px; border-left:4px solid var(--navy); border-radius:6px; margin:12px 0 16px; }
+.controls { display:flex; gap:16px; flex-wrap:wrap; align-items:center; background:#f8fafc; padding:14px 16px; border:1px solid #cbd5e1; border-radius:8px; margin:12px 0; justify-content:center; }
+.controls label { font-weight:700; color:var(--navy); display:flex; align-items:center; gap:6px; }
+.controls input[type=number], .controls select, .controls input[type=text] { padding:6px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:inherit; font-size:.95rem; width:90px; }
+.controls select { width:auto; }
+.controls input[type=range] { width:170px; }
+.controls button, .vbtn { padding:8px 14px; border-radius:8px; border:1.5px solid #1e40af; background:#2563eb; color:#fff; font-weight:800; cursor:pointer; font-family:inherit; font-size:.92rem; }
+.controls button.alt, .vbtn.alt { background:#f1f5f9; color:var(--navy); border-color:#cbd5e1; }
+.stage { display:flex; justify-content:center; margin:10px 0; overflow-x:auto; }
+.stage svg { max-width:100%; height:auto; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; }
+.readout { text-align:center; font-size:1.3rem; font-weight:900; color:var(--navy); margin:12px 0; }
+.readout small { display:block; font-size:.92rem; font-weight:700; color:#475569; margin-top:4px; }
+.tip { background:#eff6ff; border-left:4px solid var(--blue); padding:10px 14px; border-radius:6px; margin:10px 0; font-size:.94rem; }
+.steps { background:#f0fdf4; border-left:4px solid var(--green); padding:10px 14px; border-radius:6px; margin:10px 0; font-size:.95rem; font-family:Consolas,'Courier New',monospace; white-space:pre-wrap; }
+table.vt { border-collapse:collapse; margin:10px auto; font-size:.95rem; background:#fff; }
+table.vt th { background:var(--navy); color:#fff; padding:8px 12px; }
+table.vt td { padding:8px 12px; border:1px solid #e2e8f0; text-align:center; font-weight:700; }
+footer { text-align:center; margin-top:24px; color:#64748b; font-size:.82rem; padding-top:16px; border-top:1px dashed #cbd5e1; }
+</style>
+</head>
+<body>
+<div class="container">
+<a href="msos-math-4.html#unit=t11-data-line-plots" class="back-link">← Back to Unit</a>
+<header>
+  <div class="eyebrow">Math 4 · Topic 11 · Visual Explorer</div>
+  <h1>📊 Line Plot Builder</h1>
+  <p class="tagline">Click above a fraction to add an ✕. The count, total and difference update as you go.</p>
+</header>
+<div class="big-idea"><strong>The big idea:</strong> Each ✕ is one measurement. Count the ✕s to see how many; add the values to find a total; subtract to compare the longest and shortest.</div>
+<section class="card">
+<h2>🎯 Try It: Build a Line Plot</h2>
+<div class="problem-text">Click a mark on the number line to add an ✕. Shift-click (or use Undo) to take one away.</div>
+<div class="controls"><label>Unit: <select id="lpU" onchange="lpReset()"><option value="2">halves</option><option value="4">fourths</option><option value="8" selected>eighths</option></select></label><button class="alt" onclick="lpUndo()">↶ Undo</button><button class="alt" onclick="lpReset()">Clear</button></div>
+<div class="stage"><svg id="lpSvg" viewBox="0 0 640 300" width="640" height="300"></svg></div><div class="readout" id="lpRead"></div>
+</section>
+<footer>Mary, Star of the Sea School · Math 4 · Represent & Interpret Data · Dr. Park</footer>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
+function $(id){return document.getElementById(id);}
+function fmt(n,d){if(d==null)d=6;const r=Math.round(n*Math.pow(10,d))/Math.pow(10,d);return r.toLocaleString('en-US',{maximumFractionDigits:d});}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=b;b=a%b;a=t;}return a;}
+
+function lcm(a,b){return a/gcd(a,b)*b;}
+function fstr(n,d){const g=gcd(n,d);n/=g;d/=g;if(d===1)return String(n);const w=Math.floor(n/d),r=n%d;return w?w+' '+r+'/'+d:r+'/'+d;}
+function bar(svg,y,parts,shade,col,label,maxParts){const W=440,x0=20;const total=Math.max(parts,maxParts||parts);const pw=W/ (maxParts?maxParts:parts);
+ for(let i=0;i<parts;i++)svg.appendChild(el('rect',{x:x0+i*pw,y:y,width:pw,height:36,fill:i<shade?col:'#fff',stroke:'#1a2a4a','stroke-width':1.2}));
+ svg.appendChild(el('text',{x:x0+parts*pw+10,y:y+24,'font-size':15,'font-weight':800,fill:'#1a2a4a'},label));}
+
+let lpData=[];function lpReset(){lpData=[];lpDraw();}function lpUndo(){lpData.pop();lpDraw();}
+function lpDraw(){const u=+$('lpU').value,svg=$('lpSvg');svg.innerHTML='';const x0=40,x1=600,y=240,X=k=>x0+k/u*(x1-x0);
+ svg.appendChild(el('line',{x1:x0-10,y1:y,x2:x1+10,y2:y,stroke:'#1a2a4a','stroke-width':3}));
+ for(let k=0;k<=u;k++){const g=el('g',{style:'cursor:pointer'});g.appendChild(el('rect',{x:X(k)-18,y:20,width:36,height:y+30,fill:'transparent'}));
+  g.appendChild(el('line',{x1:X(k),y1:y-8,x2:X(k),y2:y+8,stroke:'#1a2a4a','stroke-width':2}));g.appendChild(el('text',{x:X(k),y:y+30,'font-size':14,'font-weight':800,fill:'#1a2a4a','text-anchor':'middle'},k===0?'0':k===u?'1':fstr(k,u)));
+  const n=lpData.filter(v=>v===k).length;for(let m=0;m<n;m++)g.appendChild(el('text',{x:X(k),y:y-16-20*m,'font-size':20,'font-weight':900,fill:'#dc2626','text-anchor':'middle'},'✕'));
+  g.addEventListener('click',ev=>{if(ev.shiftKey){const i=lpData.lastIndexOf(k);if(i>=0)lpData.splice(i,1);}else if(lpData.filter(v=>v===k).length<9)lpData.push(k);lpDraw();});svg.appendChild(g);}
+ const n=lpData.length,tot=lpData.reduce((a,b)=>a+b,0);
+ $('lpRead').innerHTML=n?('Total = '+fstr(tot,u)+'<small>'+n+' ✕ marks; largest − smallest = '+fstr(Math.max(...lpData)-Math.min(...lpData),u)+'</small>'):'Click above the number line to add data.';}
+[3,4,4,5,6,6,6,7].forEach(v=>lpData.push(v));lpDraw();
+</script>
+</body></html>
