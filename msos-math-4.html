@@ -1087,5 +1087,21 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('hashchange', () => { const m = location.hash.match(/unit=([a-z0-9-]+)/); if (m && UNITS.some(u => u.id === m[1])) showLesson(m[1]); });
 });
   </script>
+<script id="g45-quarters">
+(function(){
+var QM={ "t01-place-value": 1, "t02-add-sub-multi-digit": 1, "t03-multiply-1digit": 1, "t04-multiply-2digit": 1, "t05-divide-1digit": 2, "t06-operations-word-problems": 2, "t07-factors-multiples": 2, "t08-10-fractions": 3, "t11-data-line-plots": 3, "t12-decimals": 3, "t13-measurement": 4, "t14-patterns": 4, "t15-16-angles-shapes": 4 }, QL={"1": "Q1 \u00b7 Whole-Number Operations", "2": "Q2 \u00b7 Division \u00b7 Word Problems \u00b7 Factors", "3": "Q3 \u00b7 Fractions \u00b7 Data \u00b7 Decimals", "4": "Q4 \u00b7 Measurement \u00b7 Patterns \u00b7 Geometry"}, QC={"1": ["linear-gradient(135deg,#0369a1,#0c4a6e)", "#075985"], "2": ["linear-gradient(135deg,#059669,#065f46)", "#047857"], "3": ["linear-gradient(135deg,#b8860b,#78350f)", "#92400e"], "4": ["linear-gradient(135deg,#7c3aed,#4c1d95)", "#5b21b6"]};
+function qOf(u){if(QM)return QM[u.id];var q=u.quarter||u.q;var m=String(q||'').match(/Q([1-4])/);return m?+m[1]:0;}
+function add(){var g=document.getElementById('units-grid');if(!g||typeof UNITS==='undefined')return;
+ g.querySelectorAll('.g45-qsep').forEach(function(e){e.remove();});
+ var cards=Array.prototype.filter.call(g.children,function(c){return c.classList.contains('unit-card');});var last=0;
+ cards.forEach(function(c,i){var u=UNITS[i];if(!u)return;var q=qOf(u);if(q&&q!==last&&QL[q]){var s=document.createElement('div');s.className='g45-qsep';
+  s.style.cssText='grid-column:1/-1;background:'+QC[q][0]+';color:#fff;border-top:6px solid '+QC[q][1]+';border-radius:12px;padding:18px 24px;box-shadow:0 6px 18px rgba(0,0,0,.15);margin-top:'+(last?'14px':'0');
+  s.innerHTML='<div style="font-size:.75rem;font-weight:800;opacity:.85;letter-spacing:.14em;text-transform:uppercase">Quarter '+q+'</div><div style="font-size:1.3rem;font-weight:900;margin-top:4px">'+QL[q]+'</div>';
+  g.insertBefore(s,c);last=q;}});}
+var o=window.renderHome;if(typeof o==='function'){window.renderHome=function(){o.apply(this,arguments);add();};}
+add();
+})();
+</script>
+<style id="g45-quarters-css">#units-grid .quarter-pill{display:none}</style>
 </body>
 </html>
